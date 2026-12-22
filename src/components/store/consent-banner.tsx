@@ -30,7 +30,7 @@ export function ConsentBanner() {
     <div
       role="region"
       aria-label="Analytics consent"
-      className="fixed bottom-4 left-4 right-16 z-30 flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[var(--color-bg-carbon)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[11px] shadow-md sm:right-auto sm:max-w-md sm:flex-nowrap sm:gap-3"
+      className="fixed bottom-4 left-4 right-16 z-30 flex flex-wrap items-center justify-between gap-2 rounded-[2px] border border-[var(--color-border-strong)] bg-[#15171b]/95 px-3.5 py-2 text-[11px] shadow-xl backdrop-blur-md sm:right-auto sm:max-w-md sm:flex-nowrap sm:gap-3"
     >
       <p className="text-[var(--color-text-secondary)]">
         Essential cookies only. Allow optional analytics?

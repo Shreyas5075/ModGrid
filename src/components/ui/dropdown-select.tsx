@@ -62,7 +62,7 @@ export function DropdownSelect({
         <SelectPrimitive.Content
           position="popper"
           sideOffset={4}
-          className="z-[100] max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[2px] border border-[var(--color-text-primary)] bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] shadow-[0_14px_40px_rgba(16,18,20,0.16)]"
+          className="z-[100] max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[2px] border border-[var(--color-border-strong)] bg-[#15171b] text-[var(--color-text-primary)] shadow-[0_20px_50px_rgba(0,0,0,0.75)]"
         >
           <SelectPrimitive.Viewport className="p-1">
             {options.map((opt) => {
@@ -71,7 +71,7 @@ export function DropdownSelect({
                 <SelectPrimitive.Item
                   key={itemVal}
                   value={itemVal}
-                  className="relative flex cursor-pointer select-none items-center justify-between gap-3 rounded-[1px] px-3 py-2 text-xs font-medium outline-none transition-colors data-[highlighted]:bg-[var(--color-bg-elevated)] data-[state=checked]:bg-[var(--color-bg-carbon)] data-[state=checked]:text-white"
+                  className="relative flex cursor-pointer select-none items-center justify-between gap-3 rounded-[1px] px-3 py-2 text-xs font-medium outline-none transition-colors data-[highlighted]:bg-[var(--color-bg-hover)] data-[state=checked]:bg-[#efece6] data-[state=checked]:text-[#111214]"
                 >
                   <div className="min-w-0">
                     <SelectPrimitive.ItemText>{opt.label}</SelectPrimitive.ItemText>

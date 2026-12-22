@@ -275,9 +275,9 @@ export function StaticShopClient() {
       </div>
 
       <div className="flex gap-1.5 overflow-x-auto pb-1">
-        <button type="button" onClick={() => setCategory("")} className={cn("shrink-0 rounded-[2px] border px-3 py-1.5 font-mono text-[10px] font-semibold uppercase cursor-pointer", category === "" ? "border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] text-white" : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)]")}>All</button>
+        <button type="button" onClick={() => setCategory("")} className={cn("shrink-0 rounded-[2px] border px-3 py-1.5 font-mono text-[10px] font-semibold uppercase cursor-pointer", category === "" ? "border-[#efece6] bg-[#efece6] text-[#111214]" : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)]")}>All</button>
         {SEED_CATEGORIES.map((cat) => (
-          <button key={cat.id} type="button" onClick={() => setCategory(category === cat.slug ? "" : cat.slug)} className={cn("shrink-0 rounded-[2px] border px-3 py-1.5 font-mono text-[10px] font-semibold uppercase cursor-pointer", category === cat.slug ? "border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] text-white" : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)]")}>{cat.name}</button>
+          <button key={cat.id} type="button" onClick={() => setCategory(category === cat.slug ? "" : cat.slug)} className={cn("shrink-0 rounded-[2px] border px-3 py-1.5 font-mono text-[10px] font-semibold uppercase cursor-pointer", category === cat.slug ? "border-[#efece6] bg-[#efece6] text-[#111214]" : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)]")}>{cat.name}</button>
         ))}
       </div>
 
@@ -412,7 +412,7 @@ export function StaticPdpClient({ product }: { product: ProductWithDetails }) {
                 onClick={() => setVariantId(v.id)}
                 className={cn(
                   "inline-flex min-h-[42px] items-center gap-2 rounded-[2px] border px-3 text-xs font-semibold cursor-pointer",
-                  v.id === variant.id ? "border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] text-white" : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)]",
+                  v.id === variant.id ? "border-[#efece6] bg-[#efece6] text-[#111214]" : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)]",
                 )}
               >
                 <span className="h-3 w-3 rounded-[1px] border border-black/20" style={{ backgroundColor: v.colour_hex }} />

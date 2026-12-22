@@ -254,7 +254,7 @@ export function GarageSelector() {
         <Dialog.Overlay className="fixed inset-0 z-[80] bg-[#101214]/70 backdrop-blur-[2px]" />
         <Dialog.Content
           aria-describedby="garage-dialog-desc"
-          className="fixed left-1/2 top-1/2 z-[90] w-[calc(100vw-24px)] max-w-2xl -translate-x-1/2 -translate-y-1/2 max-h-[calc(100vh-32px)] overflow-y-auto rounded-[2px] border-2 border-[var(--color-bg-carbon)] bg-[var(--color-bg-surface)] p-5 shadow-[0_24px_80px_rgba(16,18,20,0.35)] sm:p-7 space-y-5 focus:outline-none"
+          className="fixed left-1/2 top-1/2 z-[90] w-[calc(100vw-24px)] max-w-2xl -translate-x-1/2 -translate-y-1/2 max-h-[calc(100vh-32px)] overflow-y-auto rounded-[2px] border border-[var(--color-border-strong)] bg-[#16181c] p-5 shadow-[0_28px_90px_rgba(0,0,0,0.8)] sm:p-7 space-y-5 focus:outline-none"
         >
           <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-4">
             <div className="space-y-1">
@@ -333,7 +333,7 @@ export function GarageSelector() {
                     type="button"
                     disabled={saving}
                     onClick={() => handleQuickPick(pick.generation_slug, pick.year)}
-                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-bg-carbon)] hover:bg-[var(--color-bg-carbon)] hover:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[#efece6] hover:bg-[#efece6] hover:text-[#111214] cursor-pointer"
                   >
                     <span>{pick.label}</span>
                     <span className="font-mono text-[9px] uppercase opacity-65">{pick.tag}</span>

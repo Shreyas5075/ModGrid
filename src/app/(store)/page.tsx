@@ -238,7 +238,7 @@ export default async function HomePage() {
 
       {/* Editorial Ruled Specification Ledger (Replaces generic AI icon cards) */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-12 border-t-2 border-[var(--color-bg-carbon)] pt-10">
+        <div className="grid gap-10 lg:grid-cols-12 border-t-2 border-[var(--color-border-strong)] pt-10">
           <div className="lg:col-span-4 space-y-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-accent)]">
               Engineering Standard
@@ -275,7 +275,7 @@ export default async function HomePage() {
 
       {/* NH-66 Launch Corridor Split Band */}
       <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
-        <div className="grid overflow-hidden rounded-[2px] border border-[var(--color-bg-carbon)] bg-[var(--color-bg-surface)] lg:grid-cols-12">
+        <div className="grid overflow-hidden rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] lg:grid-cols-12">
           <div className="bg-[var(--color-bg-carbon)] p-8 text-white lg:col-span-7 space-y-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-accent)]">
               Launch Corridor · Coastal Karnataka

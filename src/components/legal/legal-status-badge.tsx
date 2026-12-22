@@ -20,7 +20,7 @@ export function LegalStatusBadge({
     return (
       <span
         className={cn(
-          "inline-flex items-center gap-1 rounded-[1px] border border-[#0e6f49]/40 bg-[var(--color-legal-ok-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-legal-ok)]",
+          "inline-flex items-center gap-1 rounded-[1px] border border-[#5cd68d]/35 bg-[var(--color-legal-ok-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-legal-ok)]",
           className,
         )}
       >
@@ -34,7 +34,7 @@ export function LegalStatusBadge({
     return (
       <span
         className={cn(
-          "inline-flex items-center gap-1 rounded-[1px] border border-[#915300]/40 bg-[var(--color-legal-warn-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-legal-warn)]",
+          "inline-flex items-center gap-1 rounded-[1px] border border-[#f5b942]/35 bg-[var(--color-legal-warn-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-legal-warn)]",
           className,
         )}
       >
@@ -48,7 +48,7 @@ export function LegalStatusBadge({
     return (
       <span
         className={cn(
-          "inline-flex items-center gap-1 rounded-[1px] border border-[#a81e16]/40 bg-[var(--color-legal-offroad-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-legal-offroad)]",
+          "inline-flex items-center gap-1 rounded-[1px] border border-[#f2746c]/35 bg-[var(--color-legal-offroad-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-legal-offroad)]",
           className,
         )}
       >

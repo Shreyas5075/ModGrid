@@ -22,7 +22,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[#121315]/95 backdrop-blur-md">
       {/* Ruled motorsport announcement bar */}
       <div className="bg-[var(--color-bg-carbon)] text-[#c8ccd2]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] sm:px-6">
@@ -79,14 +79,14 @@ export function SiteHeader() {
           <GarageSelector />
           <Link
             href="/cart"
-            className="relative inline-flex min-h-[40px] items-center gap-2 rounded-[2px] border border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] sm:min-h-[42px] sm:px-4"
+            className="relative inline-flex min-h-[40px] items-center gap-2 rounded-[2px] border border-[#efece6] bg-[#efece6] px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#111214] transition-colors hover:bg-white sm:min-h-[42px] sm:px-4"
             aria-label={`Cart with ${hydrated ? totalCount : 0} items`}
           >
             <ShoppingBag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Bag</span>
             <span
               data-testid="cart-badge"
-              className="inline-flex h-5 min-w-[20px] items-center justify-center bg-white/15 px-1 font-mono text-[11px] font-semibold tabular-nums text-white"
+              className="inline-flex h-5 min-w-[20px] items-center justify-center bg-[#111214] px-1 font-mono text-[11px] font-semibold tabular-nums text-white"
             >
               {hydrated ? totalCount : 0}
             </span>

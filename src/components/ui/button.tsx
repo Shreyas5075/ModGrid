@@ -9,13 +9,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-[var(--color-bg-carbon)] text-white hover:bg-[var(--color-accent)]",
+          "bg-[#efece6] text-[#111214] hover:bg-white",
         accent:
           "bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]",
         secondary:
-          "bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[var(--color-text-primary)] hover:bg-[var(--color-bg-elevated)]",
+          "bg-[var(--color-bg-elevated)] text-[var(--color-text-primary)] border border-[var(--color-border-strong)] hover:border-[#efece6] hover:bg-[var(--color-bg-hover)]",
         outline:
-          "border border-[var(--color-border-strong)] bg-transparent text-[var(--color-text-primary)] hover:border-[var(--color-text-primary)] hover:bg-[var(--color-bg-elevated)]",
+          "border border-[var(--color-border-strong)] bg-transparent text-[var(--color-text-primary)] hover:border-[#efece6] hover:bg-[var(--color-bg-elevated)]",
         ghost:
           "bg-transparent text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-elevated)]",
         danger:

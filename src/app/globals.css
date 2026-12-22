@@ -1,37 +1,37 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Architectural Motorsport Palette: Matte Carbon + Warm Alabaster + Track Red */
-  --color-bg-base: #f4f3ef;
-  --color-bg-surface: #ffffff;
-  --color-bg-elevated: #eceae3;
-  --color-bg-hover: #e4e1d8;
-  --color-bg-carbon: #101214;
-  --color-bg-carbon-elevated: #191c20;
+  /* Calibrated Dark Gunmetal Motorsport Palette (Zero neon SaaS slop) */
+  --color-bg-base: #121315;
+  --color-bg-surface: #181a1e;
+  --color-bg-elevated: #1f2227;
+  --color-bg-hover: #272b31;
+  --color-bg-carbon: #0b0c0e;
+  --color-bg-carbon-elevated: #15171b;
 
-  --color-border-subtle: #dbd8cf;
-  --color-border-strong: #b9b5a9;
-  --color-border-dark: #2a2e35;
+  --color-border-subtle: #2c3037;
+  --color-border-strong: #424852;
+  --color-border-dark: #25282e;
 
-  --color-text-primary: #111214;
-  --color-text-secondary: #3a3e45;
-  --color-text-muted: #626770;
-  --color-text-inverse: #f4f3ef;
+  --color-text-primary: #efece6;
+  --color-text-secondary: #c1c4ca;
+  --color-text-muted: #9399a3;
+  --color-text-inverse: #111214;
 
-  /* Restrained Motorsport Signal Red (WCAG AA compliant) */
-  --color-accent: #c8261d;
-  --color-accent-hover: #a81e16;
+  /* Restrained Racing Crimson (WCAG AA compliant with white text) */
+  --color-accent: #d63329;
+  --color-accent-hover: #e54339;
   --color-accent-foreground: #ffffff;
 
-  /* Semantic Status Tokens (high-contrast on light & carbon) */
-  --color-legal-ok: #0e6f49;
-  --color-legal-ok-bg: #e7f4ee;
-  --color-legal-warn: #915300;
-  --color-legal-warn-bg: #faf0de;
-  --color-legal-offroad: #a81e16;
-  --color-legal-offroad-bg: #fbeaea;
-  --color-neutral-badge: #4b5058;
-  --color-neutral-badge-bg: #eceae3;
+  /* Semantic Status Tokens tuned for Dark Gunmetal */
+  --color-legal-ok: #5cd68d;
+  --color-legal-ok-bg: #102319;
+  --color-legal-warn: #f5b942;
+  --color-legal-warn-bg: #271e0c;
+  --color-legal-offroad: #f2746c;
+  --color-legal-offroad-bg: #2a1414;
+  --color-neutral-badge: #b4bac4;
+  --color-neutral-badge-bg: #21252c;
 
   --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
   --font-display: var(--font-barlow-condensed), "Barlow Condensed", Impact, sans-serif;
@@ -43,7 +43,7 @@
     background-color: var(--color-bg-base);
     color: var(--color-text-primary);
     scroll-behavior: smooth;
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   body {
@@ -68,12 +68,6 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-/* Preserve readable dark inputs/surfaces cleanly on matte-carbon sections (admin/hero/footer) */
-.surface-carbon {
-  background-color: var(--color-bg-carbon);
-  color: var(--color-text-inverse);
 }
 
 @media (prefers-reduced-motion: reduce) {

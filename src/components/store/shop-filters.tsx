@@ -176,8 +176,8 @@ export function ShopFilters({
           className={cn(
             "shrink-0 rounded-[2px] border px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer",
             current.category === ""
-              ? "border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] text-white"
-              : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-text-primary)]",
+              ? "border-[#efece6] bg-[#efece6] text-[#111214]"
+              : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[var(--color-text-secondary)] hover:border-[#efece6] hover:text-[var(--color-text-primary)]",
           )}
         >
           All
@@ -190,8 +190,8 @@ export function ShopFilters({
             className={cn(
               "shrink-0 rounded-[2px] border px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer",
               current.category === cat.slug
-                ? "border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] text-white"
-                : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-text-primary)]",
+                ? "border-[#efece6] bg-[#efece6] text-[#111214]"
+                : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[var(--color-text-secondary)] hover:border-[#efece6] hover:text-[var(--color-text-primary)]",
             )}
           >
             {cat.name}

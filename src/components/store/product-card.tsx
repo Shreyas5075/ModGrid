@@ -25,9 +25,9 @@ export function ProductCard({
     <Link
       href={`/products/${product.slug}`}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-[2px] border bg-[var(--color-bg-surface)] transition-all duration-150 hover:border-[var(--color-text-primary)]",
+        "group flex flex-col overflow-hidden rounded-[2px] border bg-[var(--color-bg-surface)] transition-all duration-150 hover:border-[var(--color-text-secondary)] hover:bg-[#1c1f24]",
         isVerifiedFit
-          ? "border-[#0e6f49]/60"
+          ? "border-[#5cd68d]/45"
           : "border-[var(--color-border-subtle)]",
       )}
     >
@@ -95,7 +95,7 @@ export function ProductCard({
             )}
           </div>
 
-          <span className="border border-[var(--color-border-strong)] px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-primary)] transition-colors group-hover:border-[var(--color-bg-carbon)] group-hover:bg-[var(--color-bg-carbon)] group-hover:text-white">
+          <span className="border border-[var(--color-border-strong)] px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-primary)] transition-colors group-hover:border-[#efece6] group-hover:bg-[#efece6] group-hover:text-[#111214]">
             View →
           </span>
         </div>
