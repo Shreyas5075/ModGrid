@@ -49,12 +49,12 @@ export default async function AdminDashboardPage() {
             <p className="font-display text-3xl font-bold tabular-nums">{products.length}</p>
           </div>
           <div className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5">
-            <ShoppingCart className="mb-2 h-5 w-5 text-[#34d399]" aria-hidden="true" />
+            <ShoppingCart className="mb-2 h-5 w-5 text-[var(--color-legal-ok)]" aria-hidden="true" />
             <p className="text-xs text-[var(--color-text-muted)]">Total Orders</p>
             <p className="font-display text-3xl font-bold tabular-nums">{orders.length}</p>
           </div>
           <div className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5">
-            <IndianRupee className="mb-2 h-5 w-5 text-[#fbbf24]" aria-hidden="true" />
+            <IndianRupee className="mb-2 h-5 w-5 text-[var(--color-legal-warn)]" aria-hidden="true" />
             <p className="text-xs text-[var(--color-text-muted)]">Order Value (Incl. GST)</p>
             <p className="font-display text-3xl font-bold tabular-nums">{formatINR(revenuePaise)}</p>
           </div>

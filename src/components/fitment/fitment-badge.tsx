@@ -16,15 +16,15 @@ export function FitmentBadge({
       <span
         data-testid="fitment-badge"
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-[#10b981]/35 bg-[#0a251c] px-2.5 py-1 text-[11px] font-semibold text-[#34d399]",
+          "inline-flex items-center gap-1 rounded-[1px] border border-[#0e6f49]/40 bg-[var(--color-legal-ok-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-[var(--color-legal-ok)]",
           className,
         )}
       >
-        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
         <span>{compact ? "Fits your car" : match.label}</span>
         {!compact && match.requires_drilling && (
-          <span className="ml-1 rounded bg-[#f59e0b]/20 px-1.5 py-0.5 text-[10px] text-[#fbbf24]">
-            Drilling note
+          <span className="ml-1 border-l border-[#0e6f49]/30 pl-1.5 text-[9px] text-[var(--color-legal-warn)]">
+            Drilling req.
           </span>
         )}
       </span>
@@ -36,11 +36,11 @@ export function FitmentBadge({
       <span
         data-testid="fitment-badge"
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-[#38bdf8]/30 bg-[#0b1f2c] px-2.5 py-1 text-[11px] font-semibold text-[#7dd3fc]",
+          "inline-flex items-center gap-1 rounded-[1px] border border-[#2b547e]/35 bg-[#eaf1f7] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-[#1e4369]",
           className,
         )}
       >
-        <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <Globe className="h-3 w-3 shrink-0" aria-hidden="true" />
         <span>{compact ? "Universal fit" : match.label}</span>
       </span>
     );
@@ -51,11 +51,11 @@ export function FitmentBadge({
       <span
         data-testid="fitment-badge"
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-[#ef4444]/35 bg-[#2b1012] px-2.5 py-1 text-[11px] font-semibold text-[#f87171]",
+          "inline-flex items-center gap-1 rounded-[1px] border border-[#a81e16]/40 bg-[var(--color-legal-offroad-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-[var(--color-legal-offroad)]",
           className,
         )}
       >
-        <XCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <XCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
         <span>{compact ? "Does not fit" : match.label}</span>
       </span>
     );
@@ -65,14 +65,14 @@ export function FitmentBadge({
     <span
       data-testid="fitment-badge"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border-strong)] bg-[#1c222b] px-2.5 py-1 text-[11px] font-semibold text-[#cbd5e1]",
+        "inline-flex items-center gap-1 rounded-[1px] border border-[var(--color-border-strong)] bg-[var(--color-neutral-badge-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-[var(--color-text-secondary)]",
         className,
       )}
     >
       {match.label === "Fitment not verified" ? (
-        <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#fbbf24]" aria-hidden="true" />
+        <AlertTriangle className="h-3 w-3 shrink-0 text-[var(--color-legal-warn)]" aria-hidden="true" />
       ) : (
-        <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <HelpCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
       )}
       <span>{match.label}</span>
     </span>

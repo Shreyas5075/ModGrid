@@ -20,11 +20,11 @@ export function LegalStatusBadge({
     return (
       <span
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-[#10b981]/30 bg-[var(--color-legal-ok-bg)] px-2.5 py-1 text-[11px] font-semibold text-[#34d399]",
+          "inline-flex items-center gap-1 rounded-[1px] border border-[#0e6f49]/40 bg-[var(--color-legal-ok-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-legal-ok)]",
           className,
         )}
       >
-        <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <ShieldCheck className="h-3 w-3 shrink-0" aria-hidden="true" />
         Road Legal
       </span>
     );
@@ -34,11 +34,11 @@ export function LegalStatusBadge({
     return (
       <span
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-[#f59e0b]/35 bg-[var(--color-legal-warn-bg)] px-2.5 py-1 text-[11px] font-semibold text-[#fbbf24]",
+          "inline-flex items-center gap-1 rounded-[1px] border border-[#915300]/40 bg-[var(--color-legal-warn-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-legal-warn)]",
           className,
         )}
       >
-        <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
         Needs RTO Approval
       </span>
     );
@@ -48,11 +48,11 @@ export function LegalStatusBadge({
     return (
       <span
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border border-[#ef4444]/35 bg-[var(--color-legal-offroad-bg)] px-2.5 py-1 text-[11px] font-semibold text-[#f87171]",
+          "inline-flex items-center gap-1 rounded-[1px] border border-[#a81e16]/40 bg-[var(--color-legal-offroad-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-legal-offroad)]",
           className,
         )}
       >
-        <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <Compass className="h-3 w-3 shrink-0" aria-hidden="true" />
         Off-Road Only
       </span>
     );
@@ -61,11 +61,11 @@ export function LegalStatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-neutral-badge-bg)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-neutral-badge)]",
+        "inline-flex items-center gap-1 rounded-[1px] border border-[var(--color-border-strong)] bg-[var(--color-neutral-badge-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-[var(--color-neutral-badge)]",
         className,
       )}
     >
-      <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <HelpCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
       Pending Review
     </span>
   );

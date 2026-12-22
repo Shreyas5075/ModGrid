@@ -208,12 +208,12 @@ export function ProductDetailClient({ product }: { product: ProductWithDetails }
         {pinResult && (
           <div className="rounded-lg bg-[var(--color-bg-base)] p-3 text-xs">
             {pinResult.error ? (
-              <p className="text-[#f87171]">{pinResult.error}</p>
+              <p className="text-[var(--color-legal-offroad)]">{pinResult.error}</p>
             ) : !pinResult.serviceable ? (
-              <p className="text-[#f87171]">Sorry, this pincode is not serviceable yet.</p>
+              <p className="text-[var(--color-legal-offroad)]">Sorry, this pincode is not serviceable yet.</p>
             ) : (
               <div className="space-y-1 text-[var(--color-text-secondary)]">
-                <p className="font-semibold text-[#34d399]">
+                <p className="font-semibold text-[var(--color-legal-ok)]">
                   Deliverable to {pinResult.city}, {pinResult.state} in {pinResult.eta_days_min}–{pinResult.eta_days_max} days
                 </p>
                 <p>COD: {pinResult.cod_allowed ? "Available (up to ₹4,999 with OTP)" : "Prepaid only for this pincode"}</p>
@@ -230,7 +230,7 @@ export function ProductDetailClient({ product }: { product: ProductWithDetails }
       </form>
 
       {/* Fitment Notice */}
-      <div className="flex items-start gap-2.5 rounded-xl border border-[var(--color-border-subtle)] bg-[#0f1318] p-4 text-xs text-[var(--color-text-muted)]">
+      <div className="flex items-start gap-2.5 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] p-4 text-xs text-[var(--color-text-muted)]">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-secondary)]" aria-hidden="true" />
         <p>
           <strong className="text-[var(--color-text-secondary)]">Need help checking fitment?</strong>{" "}

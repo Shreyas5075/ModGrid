@@ -14,10 +14,10 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with ModGrid on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2 rounded-full border border-[#10b981]/40 bg-[#0a251c] px-4 text-xs font-semibold text-[#34d399] shadow-lg transition-transform hover:scale-[1.03]"
+      className="fixed bottom-4 right-4 z-40 inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#0e6f49] bg-[#0e6f49] px-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-white shadow-md transition-colors hover:bg-[#095035]"
     >
       <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-      <span className="hidden sm:inline">WhatsApp Fitment Help</span>
+      <span className="hidden sm:inline">Fitment Desk</span>
     </a>
   );
 }

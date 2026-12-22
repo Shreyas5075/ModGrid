@@ -112,7 +112,7 @@ export default function CartPage() {
             >
               <Link
                 href={`/products/${item.product_slug}`}
-                className="relative h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-[#10141a]"
+                className="relative h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-[#101214]"
               >
                 <Image
                   src={item.image_url}
@@ -140,7 +140,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() => removeItem(item.variant_id)}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--color-text-muted)] hover:bg-[var(--color-bg-elevated)] hover:text-[#f87171] cursor-pointer"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--color-text-muted)] hover:bg-[var(--color-bg-elevated)] hover:text-[var(--color-legal-offroad)] cursor-pointer"
                     aria-label={`Remove ${item.product_title}`}
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -198,7 +198,7 @@ export default function CartPage() {
                 Add <strong>{formatINR(remainingForFree)}</strong> more for free shipping.
               </p>
             ) : (
-              <p className="rounded-lg bg-[var(--color-legal-ok-bg)] px-3 py-2 text-xs font-medium text-[#34d399]">
+              <p className="rounded-lg bg-[var(--color-legal-ok-bg)] px-3 py-2 text-xs font-medium text-[var(--color-legal-ok)]">
                 You unlocked free shipping!
               </p>
             )}

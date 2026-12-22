@@ -72,7 +72,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--color-border-strong)] px-3 text-[var(--color-text-secondary)] hover:text-[#f87171] cursor-pointer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--color-border-strong)] px-3 text-[var(--color-text-secondary)] hover:text-[var(--color-legal-offroad)] cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Sign out

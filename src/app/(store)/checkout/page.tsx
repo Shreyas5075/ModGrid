@@ -487,13 +487,13 @@ export default function CheckoutPage() {
                 {pinInfo.serviceable ? (
                   <span className="text-[var(--color-text-secondary)]">
                     Deliverable in{" "}
-                    <strong className="text-[#34d399]">
+                    <strong className="text-[var(--color-legal-ok)]">
                       {pinInfo.eta_days_min}–{pinInfo.eta_days_max} days
                     </strong>{" "}
                     {pinInfo.local_install_hub && "· Inside Udupi–Manipal–Mangalore install corridor"}
                   </span>
                 ) : (
-                  <span className="text-[#f87171]">Pincode is not serviceable.</span>
+                  <span className="text-[var(--color-legal-offroad)]">Pincode is not serviceable.</span>
                 )}
               </div>
             )}
@@ -599,7 +599,7 @@ export default function CheckoutPage() {
                 />
                 <div className="space-y-1">
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)]">
-                    <Banknote className="h-4 w-4 text-[#34d399]" aria-hidden="true" />
+                    <Banknote className="h-4 w-4 text-[var(--color-legal-ok)]" aria-hidden="true" />
                     Cash on Delivery (OTP Verified)
                   </span>
                   <p className="text-xs text-[var(--color-text-muted)]">
@@ -617,7 +617,7 @@ export default function CheckoutPage() {
                   Enter 6-digit COD verification OTP
                 </label>
                 {devHintOtp && (
-                  <p className="font-mono text-[11px] text-[#fbbf24]">
+                  <p className="font-mono text-[11px] text-[var(--color-legal-warn)]">
                     DEV STUB OTP HINT: {devHintOtp}
                   </p>
                 )}
@@ -635,7 +635,7 @@ export default function CheckoutPage() {
           </section>
 
           {error && (
-            <div role="alert" className="rounded-lg border border-[#7f1d1d] bg-[#2b1012] p-3 text-xs text-[#fca5a5]">
+            <div role="alert" className="rounded-lg border border-[#a81e16]/40 bg-[var(--color-legal-offroad-bg)] p-3 text-xs text-[var(--color-legal-offroad)]">
               {error}
             </div>
           )}
@@ -713,7 +713,7 @@ export default function CheckoutPage() {
             </Button>
 
             <p className="flex items-center justify-center gap-1.5 text-[11px] text-[var(--color-text-muted)]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#34d399]" aria-hidden="true" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[var(--color-legal-ok)]" aria-hidden="true" />
               GST invoice generated automatically with HSN breakup
             </p>
           </div>
@@ -723,7 +723,7 @@ export default function CheckoutPage() {
       {/* Mock Razorpay Test Mode Modal */}
       {mockRzp && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#101214]/70 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="rzp-modal-title"

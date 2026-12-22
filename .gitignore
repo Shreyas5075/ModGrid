@@ -19,6 +19,7 @@
 # local demo persistence (dev only)
 /.local-data/
 /public/uploads/
+/.gh-pages-build/
 
 # vercel / misc
 .vercel

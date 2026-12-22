@@ -1,39 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Barlow_Condensed, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/components/store/cart-context";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
+const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
+  variable: "--font-barlow-condensed",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-sans",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "ModGrid — Every mod, mapped to your car",
-    template: "%s | ModGrid",
+    default: "MODGRID — Verified Automotive Fitment & Road-Legal Parts (India)",
+    template: "%s | MODGRID",
   },
   description:
-    "Indian car accessories and road-legal modifications launching in Udupi, Manipal & Mangalore. Verified fitment, GST-inclusive pricing, and transparent RTO status.",
+    "Precision vehicle-specific automotive accessories and road-legal upgrades mapped across 40 Indian-market models. NH-66 launch corridor: Udupi, Manipal & Mangalore.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0D10",
+  themeColor: "#101214",
   width: "device-width",
   initialScale: 1,
 };
@@ -44,7 +45,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${ibmPlexSans.variable} ${barlowCondensed.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)] antialiased">
         <CartProvider>{children}</CartProvider>

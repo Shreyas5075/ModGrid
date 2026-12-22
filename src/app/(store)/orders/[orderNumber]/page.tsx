@@ -55,7 +55,7 @@ export default async function OrderTrackingPage({
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6">
         <div className="space-y-1.5">
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34d399]">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-legal-ok)]">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             Order {order.status.toUpperCase()} · Payment {order.payment_status.toUpperCase()}
           </p>
@@ -88,7 +88,7 @@ export default async function OrderTrackingPage({
           </p>
           <p className="text-[var(--color-text-secondary)]">
             Scheduled: <strong>{booking.scheduled_date}</strong> · {booking.window_label} · Status:{" "}
-            <strong className="uppercase text-[#34d399]">{booking.status}</strong>
+            <strong className="uppercase text-[var(--color-legal-ok)]">{booking.status}</strong>
           </p>
           <p className="text-[var(--color-text-muted)]">
             Installation fee: {formatINR(booking.price_paise)} (shown separately on GST Invoice PDF).

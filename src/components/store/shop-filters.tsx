@@ -52,16 +52,13 @@ export function ShopFilters({
 
   return (
     <div className="space-y-4">
-      {/* Active Car Bar */}
       {activeCar && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--color-accent)]/35 bg-gradient-to-r from-[var(--color-accent)]/12 via-[var(--color-bg-surface)] to-[var(--color-bg-surface)] px-4 py-3 text-xs">
-          <span className="inline-flex items-center gap-2.5 text-[var(--color-text-primary)]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-accent)]/20 text-[var(--color-accent)]">
-              <Car className="h-4 w-4" aria-hidden="true" />
-            </span>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] px-4 py-3 text-xs text-white">
+          <span className="inline-flex items-center gap-2.5">
+            <Car className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
             <span>
-              Mapped for <strong className="font-display text-sm">{activeCar.make_name} {activeCar.model_name}</strong>{" "}
-              <span className="text-[var(--color-text-muted)]">
+              Mapped for <strong className="font-display text-base uppercase tracking-[0.02em]">{activeCar.make_name} {activeCar.model_name}</strong>{" "}
+              <span className="font-mono text-[10px] uppercase text-[#a8aeb8]">
                 ({activeCar.generation_label}, {activeCar.year}{activeCar.variant_name ? ` · ${activeCar.variant_name}` : ""})
               </span>
             </span>
@@ -71,39 +68,30 @@ export function ShopFilters({
             type="button"
             onClick={() => pushParams({ fits: !current.fits })}
             className={cn(
-              "inline-flex min-h-[36px] items-center gap-2 rounded-full border px-4 text-xs font-semibold transition-all cursor-pointer",
+              "inline-flex min-h-[34px] items-center gap-2 rounded-[2px] border px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer",
               current.fits
-                ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[#0b0d10]"
-                : "border-[var(--color-border-strong)] bg-[var(--color-bg-base)] text-[var(--color-text-primary)] hover:border-[var(--color-accent)]",
+                ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-white"
+                : "border-white/30 bg-transparent text-white hover:border-white",
             )}
           >
-            <span
-              className={cn(
-                "h-2 w-2 rounded-full",
-                current.fits ? "bg-[#0b0d10]" : "bg-[#10b981]",
-              )}
-            />
             {current.fits ? "Fits My Car Only ✓" : "Show Fits My Car Only"}
           </button>
         </div>
       )}
 
-      {/* Search + Custom Dark Dropdown Toolbar */}
-      <div className="grid gap-3 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-3.5 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="grid gap-2.5 rounded-[2px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-elevated)] p-2.5 sm:grid-cols-2 lg:grid-cols-12">
         <form onSubmit={handleSearchSubmit} className="relative sm:col-span-2 lg:col-span-4">
-          <label htmlFor="shop-q" className="sr-only">
-            Search products
-          </label>
+          <label htmlFor="shop-q" className="sr-only">Search products</label>
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]"
             aria-hidden="true"
           />
           <Input
             id="shop-q"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            placeholder="Search Swift, Creta, dashcam, mats…"
-            className="rounded-xl pl-10 pr-9"
+            placeholder="Search Swift, Creta, dashcam, HSN…"
+            className="pl-9 pr-9 text-xs"
           />
           {searchText && (
             <button
@@ -113,7 +101,7 @@ export function ShopFilters({
                 setSearchText("");
                 pushParams({ q: "" });
               }}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -180,16 +168,16 @@ export function ShopFilters({
         </div>
       </div>
 
-      {/* Horizontal Category Pills */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      {/* Category tabs */}
+      <div className="flex gap-1.5 overflow-x-auto pb-1">
         <button
           type="button"
           onClick={() => pushParams({ category: "" })}
           className={cn(
-            "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+            "shrink-0 rounded-[2px] border px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer",
             current.category === ""
-              ? "border-[var(--color-accent)] bg-[var(--color-accent)]/15 text-[var(--color-accent)]"
-              : "border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-primary)]",
+              ? "border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] text-white"
+              : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-text-primary)]",
           )}
         >
           All
@@ -198,14 +186,12 @@ export function ShopFilters({
           <button
             key={cat.id}
             type="button"
-            onClick={() =>
-              pushParams({ category: current.category === cat.slug ? "" : cat.slug })
-            }
+            onClick={() => pushParams({ category: current.category === cat.slug ? "" : cat.slug })}
             className={cn(
-              "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+              "shrink-0 rounded-[2px] border px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer",
               current.category === cat.slug
-                ? "border-[var(--color-accent)] bg-[var(--color-accent)]/15 text-[var(--color-accent)]"
-                : "border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-primary)]",
+                ? "border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] text-white"
+                : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[var(--color-text-secondary)] hover:border-[var(--color-text-primary)]",
             )}
           >
             {cat.name}

@@ -1,32 +1,41 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg-base: #0b0d10;
-  --color-bg-surface: #13171d;
-  --color-bg-elevated: #1b212a;
-  --color-bg-hover: #222934;
-  --color-border-subtle: #252d38;
-  --color-border-strong: #364152;
-  --color-text-primary: #f3f5f7;
-  --color-text-secondary: #c4cdd7;
-  --color-text-muted: #9ba6b2;
+  /* Architectural Motorsport Palette: Matte Carbon + Warm Alabaster + Track Red */
+  --color-bg-base: #f4f3ef;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #eceae3;
+  --color-bg-hover: #e4e1d8;
+  --color-bg-carbon: #101214;
+  --color-bg-carbon-elevated: #191c20;
 
-  --color-accent: #ff6224;
-  --color-accent-hover: #ff7a45;
-  --color-accent-foreground: #0b0d10;
+  --color-border-subtle: #dbd8cf;
+  --color-border-strong: #b9b5a9;
+  --color-border-dark: #2a2e35;
 
-  --color-legal-ok: #10b981;
-  --color-legal-ok-bg: #0a251c;
-  --color-legal-warn: #f59e0b;
-  --color-legal-warn-bg: #291f08;
-  --color-legal-offroad: #ef4444;
-  --color-legal-offroad-bg: #2b1012;
-  --color-neutral-badge: #94a3b8;
-  --color-neutral-badge-bg: #1c222b;
+  --color-text-primary: #111214;
+  --color-text-secondary: #3a3e45;
+  --color-text-muted: #626770;
+  --color-text-inverse: #f4f3ef;
 
-  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  /* Restrained Motorsport Signal Red (WCAG AA compliant) */
+  --color-accent: #c8261d;
+  --color-accent-hover: #a81e16;
+  --color-accent-foreground: #ffffff;
+
+  /* Semantic Status Tokens (high-contrast on light & carbon) */
+  --color-legal-ok: #0e6f49;
+  --color-legal-ok-bg: #e7f4ee;
+  --color-legal-warn: #915300;
+  --color-legal-warn-bg: #faf0de;
+  --color-legal-offroad: #a81e16;
+  --color-legal-offroad-bg: #fbeaea;
+  --color-neutral-badge: #4b5058;
+  --color-neutral-badge-bg: #eceae3;
+
+  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", Impact, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
 }
 
 @layer base {
@@ -34,7 +43,7 @@
     background-color: var(--color-bg-base);
     color: var(--color-text-primary);
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -43,12 +52,12 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.005em;
   }
 
   *:focus-visible {
@@ -59,6 +68,12 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Preserve readable dark inputs/surfaces cleanly on matte-carbon sections (admin/hero/footer) */
+.surface-carbon {
+  background-color: var(--color-bg-carbon);
+  color: var(--color-text-inverse);
 }
 
 @media (prefers-reduced-motion: reduce) {

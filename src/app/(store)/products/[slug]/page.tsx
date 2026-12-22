@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
+import { assetPath } from "@/lib/utils";
 import { getProductBySlug } from "@/lib/db";
 import { getGarageFromCookies } from "@/lib/fitment/garage-cookie";
 import { getFitmentsForProduct, getGenerationById } from "@/lib/fitment/store";
@@ -34,7 +35,7 @@ export default async function ProductPage({
     generation: activeGen,
   });
 
-  const mainImage = product.images[0]?.storage_path ?? "/images/cat-aero.webp";
+  const mainImage = assetPath(product.images[0]?.storage_path ?? "/images/cat-aero.webp");
   const approvedPhotos = listApprovedPhotos(product.id);
   const approvedReviews = listApprovedReviews(product.id);
   const defaultVariant = product.variants[0];
@@ -85,7 +86,7 @@ export default async function ProductPage({
       <div className="grid gap-10 lg:grid-cols-12">
         {/* Image Column */}
         <div className="lg:col-span-6 space-y-3">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-[var(--color-bg-carbon)] bg-[#101214]">
             <Image
               src={mainImage}
               alt={product.images[0]?.alt_text ?? product.title}
@@ -119,7 +120,7 @@ export default async function ProductPage({
           >
             {fitmentMatch.notes}{" "}
             {fitmentMatch.guarantee_eligible ? (
-              <strong className="text-[#34d399]">Eligible for “Fits or Free Return”.</strong>
+              <strong className="text-[var(--color-legal-ok)]">Eligible for “Fits or Free Return”.</strong>
             ) : (
               <span className="text-[var(--color-text-muted)]">
                 (Not covered by Fits or Free Return guarantee.)
@@ -128,7 +129,7 @@ export default async function ProductPage({
           </div>
 
           <div>
-            <h1 className="font-display text-2xl font-bold leading-tight text-[var(--color-text-primary)] sm:text-3xl">
+            <h1 className="font-display text-4xl font-bold uppercase leading-[1.0] tracking-tight text-[var(--color-text-primary)] sm:text-5xl">
               {product.title}
             </h1>
             <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
@@ -226,7 +227,7 @@ export default async function ProductPage({
                 <article key={rv.id} className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 text-xs space-y-1">
                   <p className="font-semibold text-[var(--color-text-primary)]">{rv.title} · {rv.rating}/5</p>
                   <p className="text-[var(--color-text-secondary)]">{rv.body}</p>
-                  <p className="text-[10px] text-[#34d399]">Verified Purchase — {rv.author_name}</p>
+                  <p className="text-[10px] text-[var(--color-legal-ok)]">Verified Purchase — {rv.author_name}</p>
                 </article>
               ))}
             </div>

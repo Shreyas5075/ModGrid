@@ -4,10 +4,14 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Car, ChevronDown, Trash2, X, Sparkles, Check } from "lucide-react";
+import { Car, ChevronDown, Trash2, X, Check } from "lucide-react";
 import type { GarageVehicle, VehicleFlatOption } from "@/lib/fitment/types";
 import { Button } from "@/components/ui/button";
 import { DropdownSelect } from "@/components/ui/dropdown-select";
+import { listVehicleFlatOptions } from "@/lib/fitment/client-catalog";
+
+const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+const STATIC_GARAGE_KEY = "modgrid_static_garage_v1";
 
 const QUICK_PICKS: ReadonlyArray<{
   label: string;
@@ -19,26 +23,61 @@ const QUICK_PICKS: ReadonlyArray<{
   { label: "Creta Facelift", tag: "2024+", generation_slug: "hyundai-creta-gen2-fl", year: 2024 },
   { label: "Thar 3-Door", tag: "2020+", generation_slug: "mahindra-thar-3door", year: 2024 },
   { label: "Thar Roxx", tag: "5-Door", generation_slug: "mahindra-thar-roxx", year: 2025 },
-  { label: "VW Virtus", tag: "1.0 / 1.5 TSI", generation_slug: "vw-virtus-gen1", year: 2024 },
+  { label: "VW Virtus", tag: "TSI", generation_slug: "vw-virtus-gen1", year: 2024 },
   { label: "VW Polo", tag: "Mk5 GT", generation_slug: "vw-polo-mk5", year: 2021 },
-  { label: "Tata Nexon", tag: "Facelift", generation_slug: "tata-nexon-fl", year: 2024 },
+  { label: "Tata Nexon", tag: "FL", generation_slug: "tata-nexon-fl", year: 2024 },
   { label: "Innova Hycross", tag: "Hybrid", generation_slug: "toyota-innova-hycross", year: 2024 },
 ];
+
+export const GARAGE_EVENT = "modgrid:garage-change";
+
+function readLocalGarage(): { vehicles: GarageVehicle[]; active: GarageVehicle | null } {
+  try {
+    const raw = window.localStorage.getItem(STATIC_GARAGE_KEY);
+    if (!raw) return { vehicles: [], active: null };
+    const vehicles = JSON.parse(raw) as GarageVehicle[];
+    return { vehicles, active: vehicles.find((v) => v.is_primary) ?? vehicles[0] ?? null };
+  } catch {
+    return { vehicles: [], active: null };
+  }
+}
+
+function writeLocalGarage(vehicles: GarageVehicle[]) {
+  try {
+    window.localStorage.setItem(STATIC_GARAGE_KEY, JSON.stringify(vehicles.slice(0, 5)));
+    window.dispatchEvent(new Event(GARAGE_EVENT));
+  } catch {
+    // ignore
+  }
+}
 
 export function GarageSelector() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [vehicles, setVehicles] = useState<GarageVehicle[]>([]);
   const [active, setActive] = useState<GarageVehicle | null>(null);
-  const [catalog, setCatalog] = useState<VehicleFlatOption[]>([]);
+  const [catalog, setCatalog] = useState<VehicleFlatOption[]>(() =>
+    IS_STATIC ? listVehicleFlatOptions() : [],
+  );
 
   const [selectedMake, setSelectedMake] = useState("Maruti Suzuki");
-  const [selectedGenId, setSelectedGenId] = useState("");
+  const [selectedGenId, setSelectedGenId] = useState("gen-maruti-swift-gen4");
   const [selectedYear, setSelectedYear] = useState("2024");
   const [selectedVariantId, setSelectedVariantId] = useState("");
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    if (IS_STATIC) {
+      const sync = () => {
+        const g = readLocalGarage();
+        setVehicles(g.vehicles);
+        setActive(g.active);
+      };
+      sync();
+      window.addEventListener(GARAGE_EVENT, sync);
+      return () => window.removeEventListener(GARAGE_EVENT, sync);
+    }
+
     fetch("/api/garage")
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { vehicles: GarageVehicle[]; active: GarageVehicle | null } | null) => {
@@ -50,7 +89,8 @@ export function GarageSelector() {
   }, []);
 
   useEffect(() => {
-    if (!open || catalog.length > 0) return;
+    if (!open || IS_STATIC || catalog.length > 0) return;
+
     fetch("/api/vehicles")
       .then((r) => r.json())
       .then((d: { vehicles: VehicleFlatOption[] }) => {
@@ -83,6 +123,30 @@ export function GarageSelector() {
   }) {
     setSaving(true);
     try {
+      if (IS_STATIC) {
+        const opt = catalog.find((c) => c.generation_id === payload.generation_id);
+        if (!opt) return;
+        const vObj = payload.variant_id ? opt.variants.find((v) => v.id === payload.variant_id) ?? null : null;
+        const nextCar: GarageVehicle = {
+          id: `${Date.now()}`,
+          generation_id: opt.generation_id,
+          variant_id: vObj?.id ?? null,
+          year: payload.year,
+          nickname: "",
+          is_primary: true,
+          make_name: opt.make_name,
+          model_name: opt.model_name,
+          generation_label: opt.generation_label,
+          variant_name: vObj?.trim_name ?? null,
+        };
+        const next = [nextCar, ...vehicles.map((v) => ({ ...v, is_primary: false }))].slice(0, 5);
+        writeLocalGarage(next);
+        setVehicles(next);
+        setActive(nextCar);
+        setOpen(false);
+        return;
+      }
+
       const res = await fetch("/api/garage", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -113,14 +177,18 @@ export function GarageSelector() {
   async function handleQuickPick(slug: string, year: number) {
     const match = catalog.find((c) => c.generation_slug === slug);
     if (!match) return;
-    await saveCarPayload({
-      generation_id: match.generation_id,
-      variant_id: null,
-      year,
-    });
+    await saveCarPayload({ generation_id: match.generation_id, variant_id: null, year });
   }
 
   async function handleSwitchActive(id: string) {
+    if (IS_STATIC) {
+      const next = vehicles.map((v) => ({ ...v, is_primary: v.id === id }));
+      writeLocalGarage(next);
+      setVehicles(next);
+      setActive(next.find((v) => v.is_primary) ?? next[0] ?? null);
+      setOpen(false);
+      return;
+    }
     const res = await fetch("/api/garage", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -136,6 +204,13 @@ export function GarageSelector() {
   }
 
   async function handleClear(id?: string) {
+    if (IS_STATIC) {
+      const next = id ? vehicles.filter((v) => v.id !== id).map((v, i) => ({ ...v, is_primary: i === 0 })) : [];
+      writeLocalGarage(next);
+      setVehicles(next);
+      setActive(next[0] ?? null);
+      return;
+    }
     const res = await fetch(id ? `/api/garage?id=${encodeURIComponent(id)}` : "/api/garage", {
       method: "DELETE",
     });
@@ -153,48 +228,50 @@ export function GarageSelector() {
         <button
           type="button"
           data-testid="garage-selector-btn"
-          className={`inline-flex min-h-[40px] max-w-[130px] items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-semibold transition-all cursor-pointer sm:min-h-[42px] sm:max-w-[230px] sm:gap-2 sm:px-3.5 sm:text-xs ${
+          className={`inline-flex min-h-[40px] max-w-[130px] items-center gap-1.5 rounded-[2px] border px-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] transition-colors cursor-pointer sm:min-h-[42px] sm:max-w-[230px] sm:gap-2 sm:px-3 ${
             active
-              ? "border-[var(--color-accent)]/60 bg-[var(--color-accent)]/10 text-[var(--color-text-primary)] hover:bg-[var(--color-accent)]/15"
-              : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] hover:border-[var(--color-accent)]"
+              ? "border-[var(--color-accent)] bg-[var(--color-accent)]/8 text-[var(--color-text-primary)]"
+              : "border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] hover:border-[var(--color-text-primary)]"
           }`}
           aria-label="Select your car in My Garage"
         >
-          <Car className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)] sm:h-4 sm:w-4" aria-hidden="true" />
+          <Car className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
           <span className="truncate">
             {active ? (
               `${active.model_name} ${active.year}`
             ) : (
               <>
                 <span className="sm:hidden">My Car</span>
-                <span className="hidden sm:inline">Select your car</span>
+                <span className="hidden sm:inline">Select Car</span>
               </>
             )}
           </span>
-          <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)]" aria-hidden="true" />
+          <ChevronDown className="h-3 w-3 shrink-0 text-[var(--color-text-muted)]" aria-hidden="true" />
         </button>
       </Dialog.Trigger>
 
-      {/* Portal escapes header backdrop-blur containing block so modal centers on full viewport */}
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-[80] bg-[#101214]/70 backdrop-blur-[2px]" />
         <Dialog.Content
           aria-describedby="garage-dialog-desc"
-          className="fixed left-1/2 top-1/2 z-[90] w-[calc(100vw-24px)] max-w-2xl -translate-x-1/2 -translate-y-1/2 max-h-[calc(100vh-32px)] overflow-y-auto rounded-2xl border border-[var(--color-border-strong)] bg-[#11161d] p-5 shadow-[0_32px_100px_rgba(0,0,0,0.85)] sm:p-7 space-y-5 focus:outline-none"
+          className="fixed left-1/2 top-1/2 z-[90] w-[calc(100vw-24px)] max-w-2xl -translate-x-1/2 -translate-y-1/2 max-h-[calc(100vh-32px)] overflow-y-auto rounded-[2px] border-2 border-[var(--color-bg-carbon)] bg-[var(--color-bg-surface)] p-5 shadow-[0_24px_80px_rgba(16,18,20,0.35)] sm:p-7 space-y-5 focus:outline-none"
         >
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border-subtle)] pb-4">
             <div className="space-y-1">
-              <Dialog.Title className="font-display text-2xl font-bold tracking-tight text-[var(--color-text-primary)]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                Fitment Selector · 40 Models
+              </p>
+              <Dialog.Title className="font-display text-3xl font-bold uppercase tracking-tight text-[var(--color-text-primary)] leading-none">
                 My Garage
               </Dialog.Title>
               <Dialog.Description id="garage-dialog-desc" className="text-xs text-[var(--color-text-muted)]">
-                Choose from 40 Indian-market vehicles. Fitment badges update across every product automatically.
+                Every part and badge across ModGrid updates automatically for your active vehicle.
               </Dialog.Description>
             </div>
             <Dialog.Close asChild>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] text-[var(--color-text-secondary)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-text-primary)] cursor-pointer"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border-strong)] text-[var(--color-text-primary)] hover:bg-[var(--color-bg-carbon)] hover:text-white transition-colors cursor-pointer"
                 aria-label="Close garage selector"
               >
                 <X className="h-4 w-4" />
@@ -202,31 +279,30 @@ export function GarageSelector() {
             </Dialog.Close>
           </div>
 
-          {/* Saved Cars */}
           {vehicles.length > 0 && (
             <div className="space-y-2">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                Saved in your garage ({vehicles.length}/5)
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--color-text-muted)]">
+                Saved ({vehicles.length}/5)
               </p>
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 {vehicles.map((v) => (
                   <div
                     key={v.id}
-                    className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-xs transition-colors ${
+                    className={`flex items-center justify-between gap-3 rounded-[2px] border px-3 py-2 text-xs ${
                       v.is_primary
-                        ? "border-[var(--color-accent)]/60 bg-[var(--color-accent)]/10"
-                        : "border-[var(--color-border-subtle)] bg-[var(--color-bg-base)] hover:border-[var(--color-border-strong)]"
+                        ? "border-[var(--color-bg-carbon)] bg-[var(--color-bg-elevated)] font-semibold"
+                        : "border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)]"
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => handleSwitchActive(v.id)}
-                      className="flex flex-1 items-center gap-2 text-left font-medium text-[var(--color-text-primary)] cursor-pointer"
+                      className="flex flex-1 items-center gap-2 text-left text-[var(--color-text-primary)] cursor-pointer"
                     >
                       {v.is_primary && <Check className="h-3.5 w-3.5 shrink-0 text-[var(--color-accent)]" />}
                       <span>
                         {v.make_name} {v.model_name}{" "}
-                        <span className="text-[var(--color-text-muted)]">
+                        <span className="font-normal text-[var(--color-text-muted)]">
                           · {v.generation_label} ({v.year}){v.variant_name ? ` · ${v.variant_name}` : ""}
                         </span>
                       </span>
@@ -234,7 +310,7 @@ export function GarageSelector() {
                     <button
                       type="button"
                       onClick={() => handleClear(v.id)}
-                      className="rounded-lg p-1.5 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-bg-elevated)] hover:text-[#f87171] cursor-pointer"
+                      className="p-1 text-[var(--color-text-muted)] hover:text-[var(--color-accent)] cursor-pointer"
                       aria-label={`Remove ${v.model_name}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
@@ -245,43 +321,35 @@ export function GarageSelector() {
             </div>
           )}
 
-          {/* One-click popular cars */}
           {catalog.length > 0 && (
             <div className="space-y-2">
-              <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                <Sparkles className="h-3 w-3 text-[var(--color-accent)]" aria-hidden="true" />
-                Quick select popular cars
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--color-text-muted)]">
+                Quick Select
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {QUICK_PICKS.map((pick) => (
                   <button
                     key={pick.generation_slug}
                     type="button"
                     disabled={saving}
                     onClick={() => handleQuickPick(pick.generation_slug, pick.year)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[var(--color-border-strong)] bg-[var(--color-bg-base)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-bg-carbon)] hover:bg-[var(--color-bg-carbon)] hover:text-white cursor-pointer"
                   >
                     <span>{pick.label}</span>
-                    <span className="font-mono text-[10px] text-[var(--color-text-muted)]">
-                      {pick.tag}
-                    </span>
+                    <span className="font-mono text-[9px] uppercase opacity-65">{pick.tag}</span>
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Full Make / Model / Year / Trim Picker */}
           <form
             onSubmit={handleSaveCar}
-            className="space-y-4 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-base)]/60 p-4"
+            className="space-y-4 border-t border-[var(--color-border-subtle)] pt-4"
           >
-            <p className="text-xs font-semibold text-[var(--color-text-secondary)]">
-              Or pick exact make, generation &amp; variant
-            </p>
             <div className="grid gap-3.5 sm:grid-cols-2">
               <div>
-                <label htmlFor="mg-make" className="mb-1.5 block text-xs font-medium text-[var(--color-text-muted)]">
+                <label htmlFor="mg-make" className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
                   Make
                 </label>
                 <DropdownSelect
@@ -302,7 +370,7 @@ export function GarageSelector() {
               </div>
 
               <div>
-                <label htmlFor="mg-year" className="mb-1.5 block text-xs font-medium text-[var(--color-text-muted)]">
+                <label htmlFor="mg-year" className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
                   Model Year
                 </label>
                 <DropdownSelect
@@ -315,7 +383,7 @@ export function GarageSelector() {
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="mg-model" className="mb-1.5 block text-xs font-medium text-[var(--color-text-muted)]">
+                <label htmlFor="mg-model" className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
                   Model &amp; Generation
                 </label>
                 <DropdownSelect
@@ -336,7 +404,7 @@ export function GarageSelector() {
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="mg-variant" className="mb-1.5 block text-xs font-medium text-[var(--color-text-muted)]">
+                <label htmlFor="mg-variant" className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-muted)]">
                   Trim / Variant (optional)
                 </label>
                 <DropdownSelect
@@ -355,22 +423,22 @@ export function GarageSelector() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--color-border-subtle)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <Link
                 href="/garage"
                 onClick={() => setOpen(false)}
-                className="text-xs font-medium text-[var(--color-text-secondary)] underline underline-offset-2 hover:text-[var(--color-text-primary)]"
+                className="font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--color-text-secondary)] underline underline-offset-4 hover:text-[var(--color-accent)]"
               >
-                View all 40 supported cars
+                All 40 supported models
               </Link>
               <div className="flex gap-2">
                 {active && (
                   <Button type="button" variant="outline" size="sm" onClick={() => handleClear()}>
-                    Clear car
+                    Clear
                   </Button>
                 )}
-                <Button type="submit" size="sm" disabled={saving || !activeGen} data-testid="save-garage-car-btn">
-                  {saving ? "Saving…" : "Save & show fits"}
+                <Button type="submit" variant="accent" size="sm" disabled={saving || !activeGen} data-testid="save-garage-car-btn">
+                  {saving ? "Saving…" : "Save & Show Fits"}
                 </Button>
               </div>
             </div>

@@ -140,13 +140,13 @@ export function AdminProductsClient({
       </div>
 
       {notice && (
-        <div className="rounded-lg border border-[#10b981]/30 bg-[var(--color-legal-ok-bg)] p-3 text-xs text-[#34d399]">
+        <div className="rounded-lg border border-[#10b981]/30 bg-[var(--color-legal-ok-bg)] p-3 text-xs text-[var(--color-legal-ok)]">
           {notice}
         </div>
       )}
 
       {error && (
-        <div role="alert" className="rounded-lg border border-[#7f1d1d] bg-[#2b1012] p-3 text-xs text-[#fca5a5]">
+        <div role="alert" className="rounded-lg border border-[#a81e16]/40 bg-[var(--color-legal-offroad-bg)] p-3 text-xs text-[var(--color-legal-offroad)]">
           {error}
         </div>
       )}
@@ -325,7 +325,7 @@ export function AdminProductsClient({
                       <button
                         type="button"
                         onClick={() => handleDelete(p.id)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded border border-[var(--color-border-strong)] text-[var(--color-text-muted)] hover:text-[#f87171] cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded border border-[var(--color-border-strong)] text-[var(--color-text-muted)] hover:text-[var(--color-legal-offroad)] cursor-pointer"
                         aria-label={`Delete ${p.title}`}
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />

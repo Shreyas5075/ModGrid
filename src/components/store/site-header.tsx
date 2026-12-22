@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, ShoppingBag, X, ShieldCheck, MapPin } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/components/store/cart-context";
 import { GarageSelector } from "@/components/fitment/garage-selector";
 import { cn } from "@/lib/utils";
@@ -12,25 +13,24 @@ const NAV_LINKS = [
   { href: "/garage", label: "My Garage" },
   { href: "/workshops", label: "Install Bays" },
   { href: "/legal-guide", label: "Road-Legal" },
-  { href: "/admin", label: "Admin" },
+  ...(process.env.NEXT_PUBLIC_STATIC_EXPORT === "true" ? [] : [{ href: "/admin", label: "Admin" }]),
 ];
 
 export function SiteHeader() {
   const { totalCount, hydrated } = useCart();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-base)]/95 backdrop-blur-md">
-      {/* Subtle launch strip */}
-      <div className="border-b border-[var(--color-border-subtle)] bg-[#0f1318]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 text-[11px] text-[var(--color-text-muted)] sm:px-6">
-          <span className="inline-flex items-center gap-1.5 truncate">
-            <MapPin className="h-3 w-3 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
-            Launching in <strong className="text-[var(--color-text-secondary)]">Udupi · Manipal · Mangalore</strong> (KA-20 / KA-19)
+    <header className="sticky top-0 z-40 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)]/95 backdrop-blur-sm">
+      {/* Ruled motorsport announcement bar */}
+      <div className="bg-[var(--color-bg-carbon)] text-[#c8ccd2]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] sm:px-6">
+          <span className="truncate">
+            NH-66 Corridor: <strong className="text-white">Udupi · Manipal · Mangalore</strong> (KA-20 / KA-19)
           </span>
-          <span className="hidden items-center gap-1 sm:inline-flex">
-            <ShieldCheck className="h-3 w-3 text-[#34d399]" aria-hidden="true" />
-            Razorpay Test Mode · GST-Inclusive INR
+          <span className="hidden sm:inline text-[#9aa0a9]">
+            40 Indian Models Mapped · GST-Inclusive INR
           </span>
         </div>
       </div>
@@ -39,51 +39,54 @@ export function SiteHeader() {
         {/* Brand Wordmark */}
         <Link
           href="/"
-          className="inline-flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-[var(--color-text-primary)]"
+          className="inline-flex shrink-0 items-center gap-2.5 text-[var(--color-text-primary)]"
           aria-label="ModGrid Home"
         >
-          <span className="grid h-8 w-8 grid-cols-2 gap-0.5 rounded-md bg-[var(--color-bg-elevated)] p-1.5 border border-[var(--color-border-strong)]">
-            <span className="rounded-[2px] bg-[var(--color-accent)]" />
-            <span className="rounded-[2px] bg-[var(--color-text-primary)]/80" />
-            <span className="rounded-[2px] bg-[var(--color-text-primary)]/40" />
-            <span className="rounded-[2px] bg-[var(--color-accent)]/70" />
+          <span className="grid h-7 w-7 grid-cols-2 gap-[2px] bg-[var(--color-bg-carbon)] p-[4px]">
+            <span className="bg-[var(--color-accent)]" />
+            <span className="bg-white" />
+            <span className="bg-white/35" />
+            <span className="bg-white/80" />
           </span>
-          <span className="font-display text-xl font-bold tracking-tight">
+          <span className="font-display text-2xl font-bold uppercase tracking-[0.04em] leading-none">
             Mod<span className="text-[var(--color-accent)]">Grid</span>
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary navigation">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text-primary)]"
-            >
-              {link.label}
-            </Link>
-          ))}
+        {/* Desktop Nav */}
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+          {NAV_LINKS.map((link) => {
+            const active = pathname === link.href || (link.href !== "/" && pathname?.startsWith(link.href));
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "relative py-1 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors",
+                  active
+                    ? "text-[var(--color-text-primary)] after:absolute after:bottom-[-2px] after:inset-x-0 after:h-[2px] after:bg-[var(--color-accent)]"
+                    : "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]",
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Actions */}
+        {/* Right Controls */}
         <div className="flex items-center gap-2">
           <GarageSelector />
           <Link
             href="/cart"
-            className="relative inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-elevated)]"
+            className="relative inline-flex min-h-[40px] items-center gap-2 rounded-[2px] border border-[var(--color-bg-carbon)] bg-[var(--color-bg-carbon)] px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] sm:min-h-[42px] sm:px-4"
             aria-label={`Cart with ${hydrated ? totalCount : 0} items`}
           >
-            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Cart</span>
+            <ShoppingBag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Bag</span>
             <span
               data-testid="cart-badge"
-              className={cn(
-                "inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 font-mono text-[11px] font-medium tabular-nums",
-                hydrated && totalCount > 0
-                  ? "bg-[var(--color-accent)] text-[var(--color-accent-foreground)]"
-                  : "bg-[var(--color-bg-elevated)] text-[var(--color-text-muted)]",
-              )}
+              className="inline-flex h-5 min-w-[20px] items-center justify-center bg-white/15 px-1 font-mono text-[11px] font-semibold tabular-nums text-white"
             >
               {hydrated ? totalCount : 0}
             </span>
@@ -92,7 +95,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border-subtle)] text-[var(--color-text-primary)] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[var(--color-border-strong)] text-[var(--color-text-primary)] md:hidden"
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
@@ -101,19 +104,19 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Mobile Drawer */}
       {menuOpen && (
         <nav
-          className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-4 py-3 md:hidden"
+          className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-4 py-2 md:hidden"
           aria-label="Mobile navigation"
         >
-          <div className="flex flex-col gap-1">
+          <div className="divide-y divide-[var(--color-border-subtle)]">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-elevated)]"
+                className="flex min-h-[46px] items-center text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-text-primary)] hover:text-[var(--color-accent)]"
               >
                 {link.label}
               </Link>

@@ -100,12 +100,12 @@ export function AdminFitmentClient({
         {report && (
           <div className="space-y-3 rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-bg-base)] p-4 text-xs">
             <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#34d399]">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--color-legal-ok)]">
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                 Succeeded: {report.succeeded_rows} / {report.total_rows}
               </span>
               {report.failed_rows > 0 && (
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#fbbf24]">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--color-legal-warn)]">
                   <AlertTriangle className="h-4 w-4" aria-hidden="true" />
                   Rejected: {report.failed_rows}
                 </span>
@@ -119,7 +119,7 @@ export function AdminFitmentClient({
             </div>
 
             {report.errors?.length > 0 && (
-              <ul className="space-y-1 text-[#fca5a5] font-mono text-[11px]">
+              <ul className="space-y-1 text-[var(--color-legal-offroad)] font-mono text-[11px]">
                 {report.errors.map((err) => (
                   <li key={err.row_number}>Row {err.row_number}: {err.error}</li>
                 ))}

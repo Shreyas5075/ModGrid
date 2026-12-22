@@ -31,7 +31,7 @@ export default function LegalGuidePage() {
 
       <div className="grid gap-5 md:grid-cols-3">
         <div className="space-y-2.5 rounded-xl border border-[#10b981]/30 bg-[var(--color-legal-ok-bg)] p-5">
-          <ShieldCheck className="h-6 w-6 text-[#34d399]" aria-hidden="true" />
+          <ShieldCheck className="h-6 w-6 text-[var(--color-legal-ok)]" aria-hidden="true" />
           <h2 className="font-display text-lg font-bold text-[var(--color-text-primary)]">
             Road Legal
           </h2>
@@ -42,7 +42,7 @@ export default function LegalGuidePage() {
         </div>
 
         <div className="space-y-2.5 rounded-xl border border-[#f59e0b]/35 bg-[var(--color-legal-warn-bg)] p-5">
-          <AlertTriangle className="h-6 w-6 text-[#fbbf24]" aria-hidden="true" />
+          <AlertTriangle className="h-6 w-6 text-[var(--color-legal-warn)]" aria-hidden="true" />
           <h2 className="font-display text-lg font-bold text-[var(--color-text-primary)]">
             Needs RTO Approval
           </h2>
@@ -54,7 +54,7 @@ export default function LegalGuidePage() {
         </div>
 
         <div className="space-y-2.5 rounded-xl border border-[#ef4444]/35 bg-[var(--color-legal-offroad-bg)] p-5">
-          <Compass className="h-6 w-6 text-[#f87171]" aria-hidden="true" />
+          <Compass className="h-6 w-6 text-[var(--color-legal-offroad)]" aria-hidden="true" />
           <h2 className="font-display text-lg font-bold text-[var(--color-text-primary)]">
             Off-Road Only
           </h2>
@@ -66,7 +66,7 @@ export default function LegalGuidePage() {
       </div>
 
       <section className="space-y-4 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6">
-        <div className="flex items-center gap-2 text-[#f87171]">
+        <div className="flex items-center gap-2 text-[var(--color-legal-offroad)]">
           <Ban className="h-5 w-5" aria-hidden="true" />
           <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)]">
             Items permanently banned from ModGrid

@@ -34,7 +34,7 @@ export function PartnerDashboardClient({ initialBookings }: { initialBookings: I
       </div>
 
       {error && (
-        <div className="rounded-lg border border-[#7f1d1d] bg-[#2b1012] p-3 text-xs text-[#fca5a5]">
+        <div className="rounded-lg border border-[#a81e16]/40 bg-[var(--color-legal-offroad-bg)] p-3 text-xs text-[var(--color-legal-offroad)]">
           {error}
         </div>
       )}
