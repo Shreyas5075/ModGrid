@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LayoutDashboard, Package, ShoppingCart, LogOut, Store } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingCart, LogOut, Store, Car } from "lucide-react";
 
 export function AdminShell({
   email,
@@ -45,6 +45,10 @@ export function AdminShell({
                 <ShoppingCart className="h-4 w-4" aria-hidden="true" />
                 Orders
               </Link>
+              <Link href="/admin/fitment" className="inline-flex items-center gap-1.5 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
+                <Car className="h-4 w-4" aria-hidden="true" />
+                Fitment
+              </Link>
             </nav>
           </div>
 
@@ -73,6 +77,7 @@ export function AdminShell({
           <Link href="/admin" className="text-[var(--color-text-secondary)]">Overview</Link>
           <Link href="/admin/products" className="text-[var(--color-text-secondary)]">Products</Link>
           <Link href="/admin/orders" className="text-[var(--color-text-secondary)]">Orders</Link>
+          <Link href="/admin/fitment" className="text-[var(--color-text-secondary)]">Fitment</Link>
         </nav>
       </header>
 

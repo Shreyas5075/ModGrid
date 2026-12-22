@@ -1,10 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ProductWithDetails } from "@/lib/types";
+import type { FitmentMatchResult } from "@/lib/fitment/types";
 import { discountPercent, formatINR } from "@/lib/utils";
 import { LegalStatusBadge } from "@/components/legal/legal-status-badge";
+import { FitmentBadge } from "@/components/fitment/fitment-badge";
 
-export function ProductCard({ product }: { product: ProductWithDetails }) {
+export function ProductCard({
+  product,
+  fitmentMatch,
+}: {
+  product: ProductWithDetails;
+  fitmentMatch?: FitmentMatchResult | null;
+}) {
   const defaultVariant = product.variants[0];
   const img = product.images[0]?.storage_path ?? "/images/cat-aero.webp";
   const off = defaultVariant
@@ -46,6 +54,10 @@ export function ProductCard({ product }: { product: ProductWithDetails }) {
         <h3 className="font-display text-base font-semibold leading-snug text-[var(--color-text-primary)] line-clamp-2">
           {product.title}
         </h3>
+
+        {fitmentMatch && (
+          <FitmentBadge match={fitmentMatch} compact className="self-start" />
+        )}
 
         <p className="text-xs leading-relaxed text-[var(--color-text-muted)] line-clamp-2">
           {product.subtitle}

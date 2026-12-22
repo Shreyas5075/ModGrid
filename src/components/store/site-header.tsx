@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, ShoppingBag, X, ShieldCheck, MapPin } from "lucide-react";
 import { useCart } from "@/components/store/cart-context";
+import { GarageSelector } from "@/components/fitment/garage-selector";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
+  { href: "/garage", label: "My Garage" },
   { href: "/legal-guide", label: "Road-Legal" },
-  { href: "/policies/fitment-guarantee", label: "Fitment Promise" },
   { href: "/admin", label: "Admin" },
 ];
 
@@ -66,6 +67,7 @@ export function SiteHeader() {
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          <GarageSelector />
           <Link
             href="/cart"
             className="relative inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:bg-[var(--color-bg-elevated)]"

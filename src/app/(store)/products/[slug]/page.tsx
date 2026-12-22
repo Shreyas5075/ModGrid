@@ -3,6 +3,10 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
 import { getProductBySlug } from "@/lib/db";
+import { getGarageFromCookies } from "@/lib/fitment/garage-cookie";
+import { getFitmentsForProduct, getGenerationById } from "@/lib/fitment/store";
+import { matchProductToVehicle } from "@/lib/fitment/matcher";
+import { FitmentBadge } from "@/components/fitment/fitment-badge";
 import { LegalStatusBadge } from "@/components/legal/legal-status-badge";
 import { ProductDetailClient } from "@/components/store/product-detail-client";
 
@@ -14,8 +18,20 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const [product, { active: activeCar }] = await Promise.all([
+    getProductBySlug(slug),
+    getGarageFromCookies(),
+  ]);
   if (!product) notFound();
+
+  const pFitments = getFitmentsForProduct(product.id);
+  const activeGen = activeCar ? getGenerationById(activeCar.generation_id) : null;
+  const fitmentMatch = matchProductToVehicle({
+    isUniversal: product.is_fitment_universal,
+    fitments: pFitments,
+    vehicle: activeCar,
+    generation: activeGen,
+  });
 
   const mainImage = product.images[0]?.storage_path ?? "/images/cat-aero.webp";
 
@@ -66,9 +82,19 @@ export default async function ProductPage({
               legalStatus={product.legal_status}
               verifiedAt={product.legal_status_verified_at}
             />
-            {product.is_fitment_universal && (
-              <span className="rounded-full border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)]">
-                Universal Fit
+            <FitmentBadge match={fitmentMatch} />
+          </div>
+
+          <div
+            className="rounded-lg border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-xs text-[var(--color-text-secondary)]"
+            data-testid="fitment-detail-box"
+          >
+            {fitmentMatch.notes}{" "}
+            {fitmentMatch.guarantee_eligible ? (
+              <strong className="text-[#34d399]">Eligible for “Fits or Free Return”.</strong>
+            ) : (
+              <span className="text-[var(--color-text-muted)]">
+                (Not covered by Fits or Free Return guarantee.)
               </span>
             )}
           </div>
