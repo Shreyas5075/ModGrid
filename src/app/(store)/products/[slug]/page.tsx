@@ -9,6 +9,7 @@ import { matchProductToVehicle } from "@/lib/fitment/matcher";
 import { FitmentBadge } from "@/components/fitment/fitment-badge";
 import { LegalStatusBadge } from "@/components/legal/legal-status-badge";
 import { ProductDetailClient } from "@/components/store/product-detail-client";
+import { listApprovedPhotos, listApprovedReviews } from "@/lib/trust/store";
 
 export const dynamic = "force-dynamic";
 
@@ -34,9 +35,36 @@ export default async function ProductPage({
   });
 
   const mainImage = product.images[0]?.storage_path ?? "/images/cat-aero.webp";
+  const approvedPhotos = listApprovedPhotos(product.id);
+  const approvedReviews = listApprovedReviews(product.id);
+  const defaultVariant = product.variants[0];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    sku: defaultVariant?.sku,
+    brand: { "@type": "Brand", name: product.brand_label },
+    offers: defaultVariant
+      ? {
+          "@type": "Offer",
+          priceCurrency: "INR",
+          price: (defaultVariant.price_paise / 100).toFixed(2),
+          availability:
+            defaultVariant.stock_qty > 0
+              ? "https://schema.org/InStock"
+              : "https://schema.org/OutOfStock",
+        }
+      : undefined,
+  };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="mb-6 flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
         <Link
           href="/shop"
@@ -160,6 +188,50 @@ export default async function ProductPage({
             ))}
           </dl>
         </div>
+      </div>
+
+      {/* Phase 5: Real Installed Photos & Verified Reviews */}
+      <div className="mt-12 grid gap-8 border-t border-[var(--color-border-subtle)] pt-10 lg:grid-cols-2">
+        <section className="space-y-3">
+          <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)]">
+            Installed on Real Cars ({approvedPhotos.length})
+          </h2>
+          {approvedPhotos.length === 0 ? (
+            <p className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 text-xs text-[var(--color-text-muted)]">
+              No approved customer photos yet. Submitted photos stay hidden until moderated by ModGrid admins.
+            </p>
+          ) : (
+            <div className="grid grid-cols-2 gap-3">
+              {approvedPhotos.map((ph) => (
+                <figure key={ph.id} className="overflow-hidden rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)]">
+                  <Image src={ph.storage_path} alt={ph.caption || product.title} width={400} height={300} className="aspect-[4/3] w-full object-cover" />
+                  <figcaption className="p-2 text-[11px] text-[var(--color-text-muted)]">{ph.vehicle_label}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="font-display text-xl font-bold text-[var(--color-text-primary)]">
+            Verified-Purchase Reviews ({approvedReviews.length})
+          </h2>
+          {approvedReviews.length === 0 ? (
+            <p className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 text-xs text-[var(--color-text-muted)]">
+              Only buyers with a delivered order containing this product can submit a verified review.
+            </p>
+          ) : (
+            <div className="space-y-3">
+              {approvedReviews.map((rv) => (
+                <article key={rv.id} className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 text-xs space-y-1">
+                  <p className="font-semibold text-[var(--color-text-primary)]">{rv.title} · {rv.rating}/5</p>
+                  <p className="text-[var(--color-text-secondary)]">{rv.body}</p>
+                  <p className="text-[10px] text-[#34d399]">Verified Purchase — {rv.author_name}</p>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

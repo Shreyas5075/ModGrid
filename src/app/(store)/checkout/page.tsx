@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ShieldCheck, Lock, Truck, CheckCircle2, CreditCard, Banknote } from "lucide-react";
+import { ShieldCheck, Lock, Truck, CheckCircle2, CreditCard, Banknote, Wrench } from "lucide-react";
 import { useCart } from "@/components/store/cart-context";
 import type { CartItemResolved } from "@/lib/types";
 import { formatINR } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input, Select } from "@/components/ui/input";
 
 interface ResolvedCheckout {
   items: CartItemResolved[];
@@ -49,6 +49,15 @@ export default function CheckoutPage() {
   const [pinInfo, setPinInfo] = useState<PinInfo | null>(null);
   const [summary, setSummary] = useState<ResolvedCheckout | null>(null);
   const [method, setMethod] = useState<"razorpay" | "cod">("razorpay");
+
+  // Optional bundled installation state (Phase 3)
+  const [addInstall, setAddInstall] = useState(false);
+  const [workshops, setWorkshops] = useState<Array<{ id: string; name: string; city: string; install_price_paise: number }>>([]);
+  const [slotDates, setSlotDates] = useState<string[]>([]);
+  const [slotWindows, setSlotWindows] = useState<string[]>([]);
+  const [selectedWsId, setSelectedWsId] = useState("");
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedWindow, setSelectedWindow] = useState("");
 
   // COD OTP state
   const [otpChallengeId, setOtpChallengeId] = useState<string | null>(null);
@@ -106,6 +115,25 @@ export default function CheckoutPage() {
       if (data.state && data.state !== "Other State") setState(data.state);
     }
   }
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/workshops")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { workshops: Array<{ id: string; name: string; city: string; install_price_paise: number }>; dates: string[]; windows: string[] } | null) => {
+        if (cancelled || !d) return;
+        setWorkshops(d.workshops);
+        setSlotDates(d.dates);
+        setSlotWindows(d.windows);
+        if (d.workshops[0]) setSelectedWsId(d.workshops[0].id);
+        if (d.dates[0]) setSelectedDate(d.dates[0]);
+        if (d.windows[0]) setSelectedWindow(d.windows[0]);
+      })
+      .catch(() => null);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -217,6 +245,19 @@ export default function CheckoutPage() {
       if (!res.ok) {
         setError(data.error ?? "Payment verification failed.");
         return;
+      }
+      if (addInstall && selectedWsId && selectedDate && selectedWindow) {
+        await fetch("/api/bookings", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            order_number: mockRzp.order_number,
+            guest_token: mockRzp.guest_token,
+            workshop_id: selectedWsId,
+            scheduled_date: selectedDate,
+            window_label: selectedWindow,
+          }),
+        }).catch(() => null);
       }
       clearCart();
       router.push(data.redirect_url);
@@ -454,6 +495,55 @@ export default function CheckoutPage() {
                 ) : (
                   <span className="text-[#f87171]">Pincode is not serviceable.</span>
                 )}
+              </div>
+            )}
+          </section>
+
+          {/* Bundled Installation Add-on (Phase 3) */}
+          <section className="space-y-4 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5">
+            <label className="flex cursor-pointer items-start gap-3">
+              <input
+                type="checkbox"
+                checked={addInstall}
+                onChange={(e) => setAddInstall(e.target.checked)}
+                className="mt-1 accent-[#ff6224]"
+                data-testid="add-install-checkbox"
+              />
+              <div>
+                <span className="inline-flex items-center gap-2 font-display text-base font-semibold text-[var(--color-text-primary)]">
+                  <Wrench className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
+                  Add professional installation (Udupi · Manipal · Mangalore)
+                </span>
+                <p className="text-xs text-[var(--color-text-muted)]">
+                  Reserve a demo bay slot — billed separately under SAC 998729 (18% GST) on your invoice PDF.
+                </p>
+              </div>
+            </label>
+
+            {addInstall && workshops.length > 0 && (
+              <div className="grid gap-3 border-t border-[var(--color-border-subtle)] pt-4 sm:grid-cols-3">
+                <div className="sm:col-span-3">
+                  <label htmlFor="co-ws" className="mb-1 block text-xs font-medium text-[var(--color-text-secondary)]">Partner Bay</label>
+                  <Select id="co-ws" value={selectedWsId} onChange={(e) => setSelectedWsId(e.target.value)}>
+                    {workshops.map((w) => (
+                      <option key={w.id} value={w.id}>
+                        {w.name} — {formatINR(w.install_price_paise)} (incl. GST)
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+                <div>
+                  <label htmlFor="co-ws-date" className="mb-1 block text-xs font-medium text-[var(--color-text-secondary)]">Date</label>
+                  <Select id="co-ws-date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
+                    {slotDates.map((d) => <option key={d} value={d}>{d}</option>)}
+                  </Select>
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="co-ws-win" className="mb-1 block text-xs font-medium text-[var(--color-text-secondary)]">Time Window</label>
+                  <Select id="co-ws-win" value={selectedWindow} onChange={(e) => setSelectedWindow(e.target.value)}>
+                    {slotWindows.map((w) => <option key={w} value={w}>{w}</option>)}
+                  </Select>
+                </div>
               </div>
             )}
           </section>

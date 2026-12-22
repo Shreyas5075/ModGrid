@@ -117,7 +117,7 @@ export function GarageSelector() {
         type="button"
         onClick={() => setOpen(true)}
         data-testid="garage-selector-btn"
-        className="inline-flex min-h-[44px] max-w-[180px] items-center gap-2 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3 text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)] cursor-pointer sm:max-w-[230px]"
+        className="inline-flex min-h-[40px] max-w-[120px] items-center gap-1.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-2.5 text-[11px] font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--color-accent)] cursor-pointer sm:min-h-[44px] sm:max-w-[230px] sm:gap-2 sm:px-3 sm:text-xs"
         aria-label="Select your car in My Garage"
       >
         <Car className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />

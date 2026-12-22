@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CheckCircle2, Download, ShieldAlert, Clock } from "lucide-react";
 import { getAuthenticatedAdmin } from "@/lib/auth/admin";
 import { getOrderByNumber } from "@/lib/db";
+import { getBookingByOrderNumber } from "@/lib/workshops/store";
 import { verifyGuestOrderToken } from "@/lib/security/tokens";
 import { formatINR } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -48,6 +49,7 @@ export default async function OrderTrackingPage({
     ? `/api/orders/${encodeURIComponent(order.order_number)}/invoice?token=${encodeURIComponent(token)}`
     : `/api/orders/${encodeURIComponent(order.order_number)}/invoice`;
   const isIntra = order.place_of_supply_state.trim().toLowerCase() === "karnataka";
+  const booking = getBookingByOrderNumber(order.order_number);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 space-y-8">
@@ -74,6 +76,25 @@ export default async function OrderTrackingPage({
           </a>
         </Button>
       </div>
+
+      {/* Linked Workshop Booking (Phase 3) */}
+      {booking && (
+        <div className="rounded-xl border border-[var(--color-accent)]/35 bg-[var(--color-accent)]/5 p-5 text-xs space-y-1.5">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-accent)]">
+            Bundled Installation Booking · SAC {booking.sac_code}
+          </p>
+          <p className="font-display text-base font-bold text-[var(--color-text-primary)]">
+            {booking.workshop_name}
+          </p>
+          <p className="text-[var(--color-text-secondary)]">
+            Scheduled: <strong>{booking.scheduled_date}</strong> · {booking.window_label} · Status:{" "}
+            <strong className="uppercase text-[#34d399]">{booking.status}</strong>
+          </p>
+          <p className="text-[var(--color-text-muted)]">
+            Installation fee: {formatINR(booking.price_paise)} (shown separately on GST Invoice PDF).
+          </p>
+        </div>
+      )}
 
       {/* Status Stepper */}
       <div className="rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5">

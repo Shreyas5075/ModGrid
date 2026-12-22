@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAuthenticatedAdmin } from "@/lib/auth/admin";
 import { getOrderByNumber, getStoreSettings } from "@/lib/db";
 import { generateGstInvoicePdf } from "@/lib/invoices/gst-pdf";
+import { getBookingByOrderNumber } from "@/lib/workshops/store";
 import { getClientIp, getRateLimiter } from "@/lib/security/rate-limiter";
 import { verifyGuestOrderToken } from "@/lib/security/tokens";
 
@@ -31,7 +32,8 @@ export async function GET(
   }
 
   const settings = await getStoreSettings();
-  const pdfBytes = await generateGstInvoicePdf(order, settings);
+  const booking = getBookingByOrderNumber(order.order_number);
+  const pdfBytes = await generateGstInvoicePdf(order, settings, booking);
 
   return new NextResponse(Buffer.from(pdfBytes), {
     status: 200,

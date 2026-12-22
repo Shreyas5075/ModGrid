@@ -1,5 +1,6 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import type { OrderWithDetails, StoreSettings } from "@/lib/types";
+import type { InstallBooking } from "@/lib/workshops/store";
 
 function money(paise: number): string {
   return `INR ${(paise / 100).toLocaleString("en-IN", {
@@ -11,6 +12,7 @@ function money(paise: number): string {
 export async function generateGstInvoicePdf(
   order: OrderWithDetails,
   settings: StoreSettings,
+  booking?: InstallBooking | null,
 ): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
   const page = pdf.addPage([595.28, 841.89]); // A4
@@ -161,6 +163,39 @@ export async function generateGstInvoicePdf(
     });
     y -= 15;
     page.drawLine({ start: { x: 40, y: y + 6 }, end: { x: 555, y: y + 6 }, thickness: 0.5, color: rule });
+  }
+
+  // Installation Service row (SAC 998729)
+  if (booking) {
+    totalTaxable += booking.taxable_paise;
+    totalCgst += booking.cgst_paise;
+    totalSgst += booking.sgst_paise;
+    totalIgst += booking.igst_paise;
+
+    page.drawText(`Installation: ${booking.workshop_city} Bay`.slice(0, 38), {
+      x: 46,
+      y,
+      size: 8.5,
+      font: fontBold,
+      color: dark,
+    });
+    page.drawText(booking.sac_code, { x: 245, y, size: 8, font, color: dark });
+    page.drawText("1", { x: 292, y, size: 8, font, color: dark });
+    page.drawText(money(booking.taxable_paise), { x: 314, y, size: 7.5, font, color: dark });
+    const bkTaxStr = isIntra
+      ? `${money(booking.cgst_paise + booking.sgst_paise)} (18%)`
+      : `${money(booking.igst_paise)} (18%)`;
+    page.drawText(bkTaxStr, { x: 386, y, size: 7, font, color: muted });
+    page.drawText(money(booking.price_paise), { x: 478, y, size: 8, font: fontBold, color: dark });
+    y -= 11;
+    page.drawText(`${booking.scheduled_date} · ${booking.window_label} (SAC 998729)`, {
+      x: 46,
+      y,
+      size: 7.2,
+      font,
+      color: muted,
+    });
+    y -= 16;
   }
 
   // Shipping row if any

@@ -34,11 +34,11 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
         {/* Brand Wordmark */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--color-text-primary)]"
+          className="inline-flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight text-[var(--color-text-primary)]"
           aria-label="ModGrid Home"
         >
           <span className="grid h-8 w-8 grid-cols-2 gap-0.5 rounded-md bg-[var(--color-bg-elevated)] p-1.5 border border-[var(--color-border-strong)]">

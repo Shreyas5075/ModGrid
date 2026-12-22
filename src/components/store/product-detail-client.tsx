@@ -148,7 +148,7 @@ export function ProductDetailClient({ product }: { product: ProductWithDetails }
           size="lg"
           disabled={variant.stock_qty <= 0}
           onClick={handleAddToCart}
-          className="flex-1 min-w-[200px]"
+          className="flex-1 min-w-[160px]"
           data-testid="add-to-cart-btn"
         >
           {variant.stock_qty <= 0 ? (

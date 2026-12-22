@@ -25,6 +25,8 @@ export function SiteFooter() {
             <li><Link className="hover:text-[var(--color-text-primary)]" href="/shop">All Upgrades</Link></li>
             <li><Link className="hover:text-[var(--color-text-primary)]" href="/shop?legal=road_legal">Road-Legal Picks</Link></li>
             <li><Link className="hover:text-[var(--color-text-primary)]" href="/legal-guide">Road-Legal Guide</Link></li>
+            <li><Link className="hover:text-[var(--color-text-primary)]" href="/workshops">Install Bays (NH-66)</Link></li>
+            <li><Link className="hover:text-[var(--color-text-primary)]" href="/garage">My Garage</Link></li>
             <li><Link className="hover:text-[var(--color-text-primary)]" href="/cart">Cart</Link></li>
           </ul>
         </div>

@@ -49,6 +49,12 @@ export function AdminShell({
                 <Car className="h-4 w-4" aria-hidden="true" />
                 Fitment
               </Link>
+              <Link href="/partner" className="inline-flex items-center gap-1.5 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
+                Installs
+              </Link>
+              <Link href="/admin/moderation" className="inline-flex items-center gap-1.5 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]">
+                Moderation
+              </Link>
             </nav>
           </div>
 
@@ -78,6 +84,8 @@ export function AdminShell({
           <Link href="/admin/products" className="text-[var(--color-text-secondary)]">Products</Link>
           <Link href="/admin/orders" className="text-[var(--color-text-secondary)]">Orders</Link>
           <Link href="/admin/fitment" className="text-[var(--color-text-secondary)]">Fitment</Link>
+          <Link href="/partner" className="text-[var(--color-text-secondary)]">Installs</Link>
+          <Link href="/admin/moderation" className="text-[var(--color-text-secondary)]">Moderation</Link>
         </nav>
       </header>
 
