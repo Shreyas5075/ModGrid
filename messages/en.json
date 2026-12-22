@@ -1,0 +1,89 @@
+{
+  "brand": {
+    "name": "ModGrid",
+    "tagline": "Every mod, mapped to your car.",
+    "domain": "modgrid.in",
+    "corridor": "Udupi · Manipal · Mangalore",
+    "gstInclusive": "Incl. GST",
+    "demoNotice": "Phase 1 Demo Storefront — illustrative studio images, Razorpay test mode, and local demo persistence when Supabase env vars are unset."
+  },
+  "nav": {
+    "shop": "Shop",
+    "categories": "Categories",
+    "legalGuide": "Road-Legal Guide",
+    "workshops": "Install Corridor",
+    "trackOrder": "Track Order",
+    "admin": "Admin",
+    "cart": "Cart"
+  },
+  "home": {
+    "eyebrow": "NH-66 COASTAL KARNATAKA LAUNCH · KA-20 & KA-19",
+    "heroTitle": "Every mod, mapped to your car.",
+    "heroSubtitle": "Verified-fitment accessories, transparent GST pricing, and curated road-legal upgrades — built for Indian roads with zero guesswork.",
+    "ctaPrimary": "Shop catalog",
+    "ctaSecondary": "Check road-legal guide",
+    "pillarsTitle": "Five rules ModGrid is built on",
+    "categoriesTitle": "Shop by category",
+    "featuredTitle": "Popular upgrades",
+    "featuredSubtitle": "Demo starter catalog — 30 GST-inclusive, HSN-tagged products with zero prohibited items.",
+    "corridorTitle": "Launching along Udupi, Manipal & Mangalore",
+    "corridorBody": "Fast dispatch across India plus local installation bay onboarding in Manipal (576104), Udupi (576101–576103), and Mangalore (575001–575014). Bundled slot booking arrives in Phase 3."
+  },
+  "shop": {
+    "title": "Accessories & Legal Upgrades",
+    "searchPlaceholder": "Search parts, SKUs, HSN codes…",
+    "allCategories": "All categories",
+    "allFinishes": "All finishes",
+    "allLegal": "All legal tags",
+    "sortLabel": "Sort by",
+    "noResults": "No products match these filters.",
+    "clearFilters": "Clear filters"
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "addedToCart": "Added to cart",
+    "outOfStock": "Out of stock",
+    "selectVariant": "Select finish / variant",
+    "hsnLabel": "HSN Code",
+    "gstLabel": "GST Rate",
+    "skuLabel": "SKU",
+    "stockLabel": "In stock",
+    "demoImageNote": "Illustrative studio image (Phase 1 demo). Real installed car photos roll out in Phase 5.",
+    "fitmentPendingNote": "Vehicle-specific \"My Garage\" fitment checker activates in Phase 2."
+  },
+  "legal": {
+    "road_legal": "Road Legal",
+    "needs_rto_approval": "Needs RTO Approval",
+    "off_road_only": "Off-Road Only",
+    "pending_review": "Legal Status Pending",
+    "disclaimer": "Informational guidance only — not legal advice or a guarantee against RTO fines or insurance decisions."
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty.",
+    "continueShopping": "Browse upgrades",
+    "subtotal": "Subtotal (incl. GST)",
+    "shipping": "Shipping",
+    "total": "Total Payable",
+    "checkout": "Proceed to Checkout"
+  },
+  "checkout": {
+    "title": "Guest Checkout",
+    "pincodePlaceholder": "e.g. 576104 (Manipal) or 575001",
+    "checkPincode": "Check",
+    "razorpayLabel": "Razorpay Prepaid (Test Mode)",
+    "razorpayDesc": "UPI, cards & netbanking — simulated test flow until live merchant keys are added.",
+    "codLabel": "Cash on Delivery (OTP Verified)",
+    "codDisabledPrefix": "COD available only for orders up to"
+  },
+  "footer": {
+    "policies": "Policies",
+    "shipping": "Shipping",
+    "returns": "Returns & Refunds",
+    "fitmentGuarantee": "Fitment Guarantee",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "support": "Launch Corridor",
+    "rights": "All prices are INR, GST-inclusive. Demo build — verify legal, tax & trademark items before live launch."
+  }
+}

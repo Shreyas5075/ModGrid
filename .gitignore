@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+
+# local env & secrets
+.env
+.env*.local
+
+# local demo persistence (dev only)
+/.local-data/
+/public/uploads/
+
+# vercel / misc
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+Thumbs.db
+*.log
