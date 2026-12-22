@@ -7,11 +7,10 @@ test.describe("Phases 2–7 Full Stack E2E", () => {
   }, testInfo) => {
     if (testInfo.project.name !== "desktop-chrome") return;
 
-    // 1. Select Hyundai Creta 2024 in My Garage header picker
+    // 1. Select Hyundai Creta 2024 in My Garage Radix portal modal via quick-pick chip
     await page.goto("/shop");
     await page.getByTestId("garage-selector-btn").click();
-    await page.selectOption("#mg-make", "Hyundai");
-    await page.getByTestId("save-garage-car-btn").click();
+    await page.getByRole("button", { name: /Creta Facelift/i }).click();
     await expect(page.getByTestId("garage-selector-btn")).toContainText("Creta");
 
     // 2. Check Swift-specific spoiler says "Does not fit"

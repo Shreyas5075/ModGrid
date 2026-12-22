@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const port = process.env.PLAYWRIGHT_PORT ?? "3006";
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: false,
@@ -8,7 +11,7 @@ export default defineConfig({
   workers: 1,
   reporter: "list",
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3000",
+    baseURL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -31,9 +34,9 @@ export default defineConfig({
   webServer: process.env.PLAYWRIGHT_SKIP_WEBSERVER
     ? undefined
     : {
-        command: "npm run start",
-        url: "http://127.0.0.1:3000/api/health",
-        reuseExistingServer: !process.env.CI,
+        command: `npx next start -H 127.0.0.1 -p ${port}`,
+        url: `${baseURL}/api/health`,
+        reuseExistingServer: false,
         timeout: 90_000,
         env: {
           NODE_ENV: "production",
@@ -44,7 +47,7 @@ export default defineConfig({
           GARAGE_COOKIE_SECRET: "playwright-garage-secret-32-bytes-minimum!",
           GUEST_ORDER_TOKEN_SECRET: "playwright-order-secret-32-bytes-minimum!!",
           CRON_SECRET: "playwright-cron-secret-32-bytes-min",
-          NEXT_PUBLIC_SITE_URL: "http://127.0.0.1:3000",
+          NEXT_PUBLIC_SITE_URL: baseURL,
           NEXT_PUBLIC_RAZORPAY_KEY_ID: "rzp_test_modgrid_mock",
           RAZORPAY_KEY_SECRET: "rzp_test_mock_secret_only",
           RAZORPAY_WEBHOOK_SECRET: "rzp_test_webhook_secret_only",

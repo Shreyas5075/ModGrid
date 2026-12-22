@@ -26,6 +26,7 @@ import { computeShippingPaise, splitInclusiveGst } from "@/lib/pricing/gst";
 import { createGuestOrderToken } from "@/lib/security/tokens";
 import { slugify } from "@/lib/utils";
 import { validateProductPublishability } from "@/lib/legal/guardrails";
+import { FINISH_GROUPS, matchesFinishGroup } from "@/lib/catalog/finishes";
 
 interface PaymentEventLog {
   event_id: string;
@@ -110,8 +111,7 @@ export function localListProducts(query: ProductQuery = {}): ProductWithDetails[
     if (query.category && p.category.slug !== query.category) return false;
     if (query.legal && p.legal_status !== query.legal) return false;
     if (query.finish) {
-      const target = query.finish.toLowerCase();
-      if (!p.variants.some((v) => v.finish.toLowerCase().includes(target))) return false;
+      if (!p.variants.some((v) => matchesFinishGroup(v.finish, query.finish!))) return false;
     }
     if (q) {
       const haystack = [
@@ -164,15 +164,7 @@ export function localGetProductBySlug(
 }
 
 export function localGetAvailableFinishes(): string[] {
-  const db = readDb();
-  const set = new Set<string>();
-  for (const p of db.products) {
-    if (p.status !== "published") continue;
-    for (const v of p.variants) {
-      set.add(v.finish);
-    }
-  }
-  return Array.from(set).sort();
+  return FINISH_GROUPS.map((g) => g.label);
 }
 
 export function localFindVariant(variantId: string): {

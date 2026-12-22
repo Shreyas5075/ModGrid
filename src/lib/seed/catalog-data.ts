@@ -59,8 +59,8 @@ export const SEED_CATEGORIES: Category[] = [
   {
     id: "cat-lighting",
     slug: "lighting",
-    name: "Lighting (Road-Legal)",
-    description: "Focused projector fog lamps, warm-white cabin LEDs, and compliant puddle kits.",
+    name: "Lighting & Fog Lamps",
+    description: "Focused projector fog lamps, warm-white cabin LEDs, puddle kits, and trail-only pods.",
     image_url: "/images/cat-tech.webp",
     hsn_default: "8512",
     gst_rate_default: 18,

@@ -19,12 +19,12 @@ const PILLARS = [
   {
     icon: CheckCircle2,
     title: "Verified Fitment",
-    body: "Matched by make, generation & variant — backed by a fits-or-free-return guarantee. (Phase 2 garage engine.)",
+    body: "Mapped across 40 Indian vehicles by make, generation & variant — backed by fits-or-free-return.",
   },
   {
     icon: Wrench,
     title: "Bundled Installation",
-    body: "Book vetted workshops in Udupi, Manipal & Mangalore directly at checkout. (Phase 3 slot booking.)",
+    body: "Add partner bay slots in Udupi, Manipal & Mangalore directly at checkout (SAC 998729).",
   },
   {
     icon: ShieldCheck,
@@ -34,12 +34,12 @@ const PILLARS = [
   {
     icon: Camera,
     title: "Real Installed Photos",
-    body: "Studio demo art today; real customer & studio car installs replace renders in Phase 5.",
+    body: "Moderated customer install gallery on real cars so you know how every part sits.",
   },
   {
     icon: Sparkles,
-    title: "AI Preview (Opt-In)",
-    body: "Feature-flagged preview for 10 hero products with watermark & 30-day auto-delete in Phase 6.",
+    title: "Indicative AI Preview",
+    body: "Optional watermarked preview tool with EXIF stripping & 30-day auto-purge (rolling out to 10 hero parts).",
   },
 ];
 
@@ -122,7 +122,7 @@ export default async function HomePage() {
             {/* Quick vehicle starter pills */}
             <div className="pt-4">
               <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-                Starter showcase vehicles (40-car DB lands in Phase 2)
+                Popular builds · 40 Indian models mapped
               </p>
               <div className="flex flex-wrap gap-2">
                 {HERO_CARS.map((car) => (
@@ -206,7 +206,7 @@ export default async function HomePage() {
               Popular upgrades
             </h2>
             <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-              Phase 1 demo catalog — every price is INR, GST-inclusive with downloadable HSN invoice.
+              Every price is INR, GST-inclusive with downloadable HSN tax invoice.
             </p>
           </div>
           <Button asChild variant="secondary" size="sm">
@@ -272,12 +272,17 @@ export default async function HomePage() {
               Express 1–2 day coastal delivery across pincodes{" "}
               <span className="font-mono text-xs">576101–576105</span> (Udupi/Manipal) and{" "}
               <span className="font-mono text-xs">575001–575014</span> (Mangalore/Surathkal), plus
-              pan-India shipping. Local partner workshop slot booking activates in Phase 3.
+              optional partner workshop slot booking at checkout.
             </p>
           </div>
-          <Button asChild size="lg" className="shrink-0">
-            <Link href="/shop">Check delivery &amp; shop</Link>
-          </Button>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Button asChild size="lg">
+              <Link href="/workshops">View install bays</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link href="/shop">Shop upgrades</Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

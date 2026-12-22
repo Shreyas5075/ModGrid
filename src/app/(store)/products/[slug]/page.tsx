@@ -99,7 +99,7 @@ export default async function ProductPage({
           <p className="text-[11px] text-[var(--color-text-muted)]">
             {product.images[0]?.is_real_installed_photo
               ? "Verified real installed photo."
-              : "Illustrative studio image (Phase 1 demo). Real installed car photos launch in Phase 5."}
+              : "Illustrative studio preview. Approved customer install photos appear below."}
           </p>
         </div>
 

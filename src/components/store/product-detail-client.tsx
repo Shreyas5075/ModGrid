@@ -188,7 +188,7 @@ export function ProductDetailClient({ product }: { product: ProductWithDetails }
           className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-secondary)]"
         >
           <Truck className="h-4 w-4 text-[var(--color-accent)]" aria-hidden="true" />
-          Check delivery &amp; COD (stub courier)
+          Check delivery &amp; COD
         </label>
         <div className="flex gap-2">
           <Input
@@ -220,7 +220,7 @@ export function ProductDetailClient({ product }: { product: ProductWithDetails }
                 {pinResult.local_install_hub && (
                   <p className="inline-flex items-center gap-1 text-[var(--color-accent)]">
                     <MapPin className="h-3 w-3" aria-hidden="true" />
-                    Inside Udupi–Manipal–Mangalore install corridor (slot booking arrives in Phase 3)
+                    Eligible for bundled installation bay booking at checkout
                   </p>
                 )}
               </div>
@@ -229,13 +229,13 @@ export function ProductDetailClient({ product }: { product: ProductWithDetails }
         )}
       </form>
 
-      {/* Fitment Roadmap Notice */}
+      {/* Fitment Notice */}
       <div className="flex items-start gap-2.5 rounded-xl border border-[var(--color-border-subtle)] bg-[#0f1318] p-4 text-xs text-[var(--color-text-muted)]">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-secondary)]" aria-hidden="true" />
         <p>
-          <strong className="text-[var(--color-text-secondary)]">Fitment engine note:</strong>{" "}
-          Site-wide “My Garage” compatibility matching across 40 Indian vehicles activates in Phase 2.
-          Always confirm your car year &amp; trim before ordering.
+          <strong className="text-[var(--color-text-secondary)]">Need help checking fitment?</strong>{" "}
+          Pick your exact car model, generation &amp; year in{" "}
+          <strong className="text-[var(--color-text-primary)]">My Garage</strong> above, or tap WhatsApp for quick coastal-corridor support.
         </p>
       </div>
     </div>
